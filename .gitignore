@@ -10,3 +10,6 @@
 # not tracked here. Your own plugins are symlinks to their repos in ~/Projects; un-ignore them below.
 /config/stow/omarchyos/omarchy/.config/omarchy/plugins/*
 !/config/stow/omarchyos/omarchy/.config/omarchy/plugins/dev.tayters.tokengauge
+# tpm-installed tmux plugins
+config/stow/global/tmux/.config/tmux/plugins/
+config/stow/global/tmux/.tmux/plugins/

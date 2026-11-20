@@ -1,1 +1,2 @@
-Library # Ignore Mac
+# mac-only path, kept for reference
+^/Library
