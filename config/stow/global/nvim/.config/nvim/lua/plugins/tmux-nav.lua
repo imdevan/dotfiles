@@ -12,6 +12,10 @@ return {
       enable_default_keybindings = false,
       persist_zoom = false,
     },
+    swap = {
+      cycle_navigation = false,
+      enable_default_keybindings = false, -- remapped to Ctrl+Alt+Shift+hjkl in config/keymaps.lua
+    },
     resize = {
       -- Default is <M-hjkl>, which collides with tmux window switching (M-h / M-l)
       enable_default_keybindings = false,
