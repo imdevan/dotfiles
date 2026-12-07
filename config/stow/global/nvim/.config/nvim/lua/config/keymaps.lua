@@ -151,6 +151,12 @@ set("n", "<C-j>", function() require("tmux").move_bottom() end, { desc = "Go to 
 set("n", "<C-k>", function() require("tmux").move_top() end, { desc = "Go to upper window/pane" })
 set("n", "<C-l>", function() require("tmux").move_right() end, { desc = "Go to right window/pane" })
 
+-- Swap windows/panes with Ctrl+Alt+Shift+hjkl (<C-M-hjkl> resizes tmux panes)
+set("n", "<C-M-S-h>", function() require("tmux").swap_left() end, { desc = "Swap window/pane left" })
+set("n", "<C-M-S-j>", function() require("tmux").swap_bottom() end, { desc = "Swap window/pane down" })
+set("n", "<C-M-S-k>", function() require("tmux").swap_top() end, { desc = "Swap window/pane up" })
+set("n", "<C-M-S-l>", function() require("tmux").swap_right() end, { desc = "Swap window/pane right" })
+
 -- Same navigation from inside the claudecode.nvim terminal (in terminal mode every key goes to Claude).
 -- Scoped to Claude's terminal so other terminal apps keep their <C-hjkl>.
 vim.api.nvim_create_autocmd("TermOpen", {
@@ -330,35 +336,48 @@ multi_set("n", "oo", text_utils.new_dash_line, { desc = "New line with dash (res
 -- Open justfile
 set("n", "<leader>j", file_utils.open_justfile, { desc = "Open justfile" })
 
--- Copy file path and line number(s)
--- Useful for referencing code in llm
-multi_set("n", "<leader>fp,<leader>il", file_utils.copy_file_path, { desc = "Copy file path and line number" })
-set("n", "<leader>fP", file_utils.copy_full_file_path, { desc = "Copy full file path and line number" })
+-- Run a clipboard action, then also add the current file (at the cursor line, or the
+-- whole file when whole_file is true) to Claude Code's context via :ClaudeCodeAdd
+local function with_claude(action, whole_file)
+  return function()
+    local filepath = vim.fn.expand("%:p")
+    local line = vim.api.nvim_win_get_cursor(0)[1]
+    action()
+    if filepath == "" then
+      return
+    end
+    local cmd = whole_file and { "ClaudeCodeAdd", filepath } or { "ClaudeCodeAdd", filepath, line, line }
+    local ok, err = pcall(vim.cmd, table.concat(cmd, " "))
+    if not ok then
+      vim.notify("ClaudeCodeAdd failed: " .. tostring(err), vim.log.levels.WARN)
+    end
+  end
+end
 
-set("n", "<leader>ii", file_utils.implement_at_file_path, { desc = "implement task" })
-set("n", "<leader>is", file_utils.implement_simple, { desc = "implement simple plan" })
+
+set("n", "<leader>ii", with_claude(file_utils.implement_at_file_path), { desc = "implement task" })
+set("n", "<leader>is", with_claude(file_utils.implement_simple, true), { desc = "implement simple plan" })
 
 set(
   "n",
   "<leader>im",
-  file_utils.implement_at_function_at_path,
+  with_claude(file_utils.implement_at_function_at_path),
   { desc = "Implement function at cursor" }
 )
 
--- set("n", "<leader>il", file_utils.copy_file_path, { desc = "Copy file path and line number" })
-
-set("n", "<leader>ig", file_utils.implement_feature_prompt, { desc = "Implement feature with tasks" })
-set("n", "<leader>if", file_utils.feature_task_prompt, { desc = "Create tasks for feature" })
-set("n", "<leader>i<M-f>", file_utils.feature_function_prompt, { desc = "Implement function" })
+set("n", "<leader>ig", with_claude(file_utils.implement_feature_prompt), { desc = "Implement feature with tasks" })
+set("n", "<leader>if", with_claude(file_utils.feature_task_prompt), { desc = "Create tasks for feature" })
+set("n", "<leader>i<M-f>", with_claude(file_utils.feature_function_prompt), { desc = "Implement function" })
 set(
   "n",
   "<leader>iF",
-  file_utils.feature_task_prompt_high_level,
+  with_claude(file_utils.feature_task_prompt_high_level),
   { desc = "Create high level tasks for feature at cursor" }
 )
 
--- Multiline
-multi_set("v", "<leader>pf,<leader>il", file_utils.copy_file_path_range, { desc = "Copy file path and line range" })
+-- Copy file path and line number(s)
+set("n", "<leader>fP", file_utils.copy_full_file_path, { desc = "Copy full file path and line number" })
+multi_set("v", "<leader>fp", file_utils.copy_file_path_range, { desc = "Copy file path and line range" })
 
 -- Spell checking
 -- =====================================================================================================================
