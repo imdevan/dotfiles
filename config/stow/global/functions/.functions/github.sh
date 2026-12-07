@@ -469,7 +469,27 @@ function git_to_ssh() {
 alias gssh=git_to_ssh
 
 function git_origin() {
-  # get github origin url and copy to clipboard
+  # with an argument: set it as the origin url (ssh or https only)
+  # without: get origin url and copy to clipboard
+  if [ $# -gt 0 ]; then
+    local new_url="$1"
+    local url_regex='^(https://([^@/[:space:]]+@)?[^/:[:space:]]+(:[0-9]+)?/|ssh://([^@/[:space:]]+@)?[^/:[:space:]]+(:[0-9]+)?/|git@[^/:[:space:]]+:)[^[:space:]]+/[^[:space:]]+$'
+
+    if [[ ! "$new_url" =~ $url_regex ]]; then
+      echo "Invalid git URL (expected SSH or HTTPS): $new_url" >&2
+      return 1
+    fi
+
+    if git remote get-url origin >/dev/null 2>&1; then
+      git remote set-url origin "$new_url" || return 1
+    else
+      git remote add origin "$new_url" || return 1
+    fi
+
+    g_suc "Origin set to: $new_url"
+    return 0
+  fi
+
   local origin_url=$(git remote get-url origin 2>/dev/null)
   
   if [ -z "$origin_url" ]; then

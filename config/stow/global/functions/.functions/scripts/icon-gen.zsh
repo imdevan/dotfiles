@@ -3,11 +3,13 @@
 # Script: icon-gen
 # Description: generate icon from svg images for ios and android
 # Type: script
-# Usage: icon-gen <logo.svg|png> [--ios] [--android] [-f]
+# Usage: icon-gen <logo.svg|png> [background.png|jpg|svg] [--ios] [--android] [-f]
+#   background optional image file or color (name, hex, rgb(...), any magick color)
+#              placed behind the logo on both icons; images are cover-fitted
 #   --ios      only generate the iOS icon
 #   --android  only generate the Play Store icon
 #   -f         overwrite existing icons
-#   ICON_BG=<color> background used to flatten the iOS icon (default: white)
+#   ICON_BG=<color> iOS fallback when no background arg is given (default: white)
 # Alias: icon-gen
 #
 # Outputs next to the logo:
@@ -34,18 +36,43 @@ render_square() {
 }
 
 gen_ios() {
-  local logo="$1" out="$2"
-  # Flatten onto a solid background, drop alpha, force 8-bit RGB (PNG24).
-  render_square "$logo" 1024 \
-    -background "${ICON_BG:-white}" -alpha remove -alpha off \
-    -colorspace sRGB -type TrueColor \
-    "PNG24:$out"
+  local logo="$1" out="$2" bg="$3"
+  if [[ -f "$bg" ]]; then
+    # Cover-fit the background image, composite the logo, then drop alpha.
+    local density=()
+    [[ "${bg:l}" == *.svg ]] && density=(-density 1200)
+    render_square "$logo" 1024 miff:- |
+      magick "${density[@]}" "$bg" -resize 1024x1024^ -gravity center -extent 1024x1024 \
+        - -gravity center -composite \
+        -alpha off -colorspace sRGB -type TrueColor "PNG24:$out"
+  else
+    # Flatten onto a solid color (arg, then ICON_BG, then white), drop alpha, force 8-bit RGB.
+    render_square "$logo" 1024 \
+      -background "${bg:-${ICON_BG:-white}}" -alpha remove -alpha off \
+      -colorspace sRGB -type TrueColor \
+      "PNG24:$out"
+  fi
 }
 
 gen_android() {
-  local logo="$1" out="$2"
-  # Keep transparency, force 32-bit RGBA.
-  render_square "$logo" 512 -colorspace sRGB -strip "PNG32:$out"
+  local logo="$1" out="$2" bg="$3"
+  if [[ -f "$bg" ]]; then
+    # Cover-fit the background image, then composite the logo on top.
+    local density=()
+    [[ "${bg:l}" == *.svg ]] && density=(-density 1200)
+    render_square "$logo" 512 miff:- |
+      magick "${density[@]}" "$bg" -resize 512x512^ -gravity center -extent 512x512 \
+        - -gravity center -composite \
+        -colorspace sRGB -strip "PNG32:$out"
+  elif [[ -n "$bg" ]]; then
+    # Solid color background behind the logo.
+    render_square "$logo" 512 miff:- |
+      magick -size 512x512 "xc:$bg" - -gravity center -composite \
+        -colorspace sRGB -strip "PNG32:$out"
+  else
+    # Keep transparency, force 32-bit RGBA.
+    render_square "$logo" 512 -colorspace sRGB -strip "PNG32:$out"
+  fi
 
   local bytes=$(stat -c %s "$out")
   if ((bytes > 1024 * 1024)); then
@@ -57,13 +84,19 @@ main() {
   # Drop flags so only positional args remain (zsh filter keeps paths with spaces intact).
   local args=("${(@)@:#-*}")
   one_arg_required "${args[@]}" || {
-    echo "Usage: icon-gen <logo.svg|png> [--ios] [--android] [-f]"
+    echo "Usage: icon-gen <logo.svg|png> [background] [--ios] [--android] [-f]"
     return 1
   }
 
   local logo="${args[1]}"
   if [[ ! -f "$logo" ]]; then
     echo "${red}Error: file not found: $logo${reset}"
+    return 1
+  fi
+
+  local bg="${args[2]}"
+  if [[ -n "$bg" && ! -f "$bg" ]] && [[ -n "$(magick -size 1x1 "xc:$bg" null: 2>&1)" ]]; then
+    echo "${red}Error: background is neither a file nor a valid color: $bg${reset}"
     return 1
   fi
 
@@ -90,7 +123,7 @@ main() {
       echo "${red}Skipping $out (exists, use -f to overwrite)${reset}"
       continue
     fi
-    "gen_$platform" "$logo" "$out" || return 1
+    "gen_$platform" "$logo" "$out" "$bg" || return 1
     echo "${green}✓${reset} $out ($(magick identify -format '%wx%h %[channels]' "$out"))"
   done
 }
