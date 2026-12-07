@@ -14,6 +14,7 @@ local markdown_utils = require("utils.keymaps.markdown")
 local spell_utils = require("utils.keymaps.spell")
 local text_utils = require("utils.keymaps.text")
 local file_utils = require("utils.keymaps.file")
+local ai_utils = require("utils.keymaps.ai")
 local git_utils = require("utils.keymaps.git")
 local todo_utils = require("utils.keymaps.todo")
 local ui_utils = require("utils.keymaps.ui")
@@ -336,42 +337,23 @@ multi_set("n", "oo", text_utils.new_dash_line, { desc = "New line with dash (res
 -- Open justfile
 set("n", "<leader>j", file_utils.open_justfile, { desc = "Open justfile" })
 
--- Run a clipboard action, then also add the current file (at the cursor line, or the
--- whole file when whole_file is true) to Claude Code's context via :ClaudeCodeAdd
-local function with_claude(action, whole_file)
-  return function()
-    local filepath = vim.fn.expand("%:p")
-    local line = vim.api.nvim_win_get_cursor(0)[1]
-    action()
-    if filepath == "" then
-      return
-    end
-    local cmd = whole_file and { "ClaudeCodeAdd", filepath } or { "ClaudeCodeAdd", filepath, line, line }
-    local ok, err = pcall(vim.cmd, table.concat(cmd, " "))
-    if not ok then
-      vim.notify("ClaudeCodeAdd failed: " .. tostring(err), vim.log.levels.WARN)
-    end
-  end
-end
-
-
-set("n", "<leader>ii", with_claude(file_utils.implement_at_file_path), { desc = "implement task" })
-set("n", "<leader>is", with_claude(file_utils.implement_simple, true), { desc = "implement simple plan" })
+set("n", "<leader>ii", ai_utils.implement_at_file_path, { desc = "implement task" })
+set("n", "<leader>is", ai_utils.implement_simple, { desc = "implement simple plan" })
 
 set(
   "n",
   "<leader>im",
-  with_claude(file_utils.implement_at_function_at_path),
+  ai_utils.implement_at_function_at_path,
   { desc = "Implement function at cursor" }
 )
 
-set("n", "<leader>ig", with_claude(file_utils.implement_feature_prompt), { desc = "Implement feature with tasks" })
-set("n", "<leader>if", with_claude(file_utils.feature_task_prompt), { desc = "Create tasks for feature" })
-set("n", "<leader>i<M-f>", with_claude(file_utils.feature_function_prompt), { desc = "Implement function" })
+set("n", "<leader>ig", ai_utils.implement_feature_prompt, { desc = "Implement feature with tasks" })
+set("n", "<leader>if", ai_utils.feature_task_prompt, { desc = "Create tasks for feature" })
+set("n", "<leader>i<M-f>", ai_utils.feature_function_prompt, { desc = "Implement function" })
 set(
   "n",
   "<leader>iF",
-  with_claude(file_utils.feature_task_prompt_high_level),
+  ai_utils.feature_task_prompt_high_level,
   { desc = "Create high level tasks for feature at cursor" }
 )
 
