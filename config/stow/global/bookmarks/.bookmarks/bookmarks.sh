@@ -37,8 +37,8 @@ alias va='cd "/home/devy/dotfiles" && tmux rename-window "va" && nvim "/home/dev
 # BM: mu|/home/devy/Music|2026-02-25T14:26:23-08:00|2026-05-15T10:17:42-07:00|music|||
 alias mu='cd "/home/devy/Music" && tmux rename-window "music"'
 
-# BM: todo|/home/devy/Documents/Obsidian Vault|2026-03-02T16:35:24-08:00|2026-07-23T11:39:53-07:00|todo|||To Do.md
-alias todo='cd "/home/devy/Documents/Obsidian Vault" && tmux rename-window "todo" && nvim "To Do.md"'
+# BM: todo|/home/devy/Documents/obsidian-vault/todo|2026-03-02T16:35:24-08:00|2026-12-05T11:28:16-08:00|todo|||./
+alias todo='cd "/home/devy/Documents/obsidian-vault/todo" && tmux rename-window "todo" && nvim "./"'
 
 # BM: bdoc|/home/devy/Projects/playground/bookmark/docs|2026-03-02T21:39:03-08:00|2026-03-02T21:39:27-08:00|bdocs|tmux split-window -h && bs||
 alias bdoc='cd "/home/devy/Projects/playground/bookmark/docs" && tmux rename-window "bdocs" && tmux split-window -h && bs'
@@ -103,8 +103,8 @@ alias marc='cd "/home/devy/Projects/mark-complete" && tmux rename-window "mc"'
 # BM: dp2|/home/devy/Projects/dpv2|2026-04-24T00:25:50-07:00|2026-05-06T15:34:59-07:00|dp2|cw||plan/tasks.md
 alias dp2='cd "/home/devy/Projects/dpv2" && tmux rename-window "dp2" && cw && nvim "plan/tasks.md"'
 
-# BM: tk|/home/devy/Projects/task_manager|2026-05-01T09:09:36-07:00|2026-05-01T09:09:36-07:00|tm|kw||plan/plan.md
-alias tk='cd "/home/devy/Projects/task_manager" && tmux rename-window "tm" && kw && nvim "plan/plan.md"'
+# BM: tk|/home/devy/Projects/time-keeper|2026-05-01T09:09:36-07:00|2026-11-27T14:44:01-08:00|tk|||
+alias tk='cd "/home/devy/Projects/time-keeper" && tmux rename-window "tk"'
 
 # BM: rndp|/home/devy/Projects/react-native-dropdown-picker|2026-05-01T10:35:24-07:00|2026-05-01T10:35:24-07:00|rndp|kw||plan/plan.md
 alias rndp='cd "/home/devy/Projects/react-native-dropdown-picker" && tmux rename-window "rndp" && kw && nvim "plan/plan.md"'
@@ -115,14 +115,14 @@ alias qt='cd "/home/devy/Projects/dance-partner-vibes" && tmux rename-window "qt
 # BM: hcl|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-05-01T18:25:22-07:00|2026-11-12T10:30:50-08:00|hcl|||looknfeel.lua
 alias hcl='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcl" && nvim "looknfeel.lua"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
 
-# BM: hcw|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-05-01T18:25:36-07:00|2026-05-01T18:25:36-07:00|hcw|||windows.conf
-alias hcw='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcw" && nvim "windows.conf"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
+# BM: hcw|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-05-01T18:25:36-07:00|2026-11-30T12:08:13-08:00|hcw|||windows.lua
+alias hcw='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcw" && nvim "windows.lua"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
 
 # BM: vnu|/home/devy/dotfiles|2026-05-01T19:33:59-07:00|2026-05-01T19:33:59-07:00|vnu|||config/stow/nu/.config/nushell/aliases.nu
 alias vnu='cd "/home/devy/dotfiles" && tmux rename-window "vnu" && nvim "config/stow/nu/.config/nushell/aliases.nu"' # /home/devy/dotfiles
 
-# BM: vk|/home/devy/dotfiles/config/stow/kitty/.config/kitty|2026-05-05T22:09:35-07:00|2026-10-22T10:24:03-07:00|vk|||kitty.conf
-alias vk='cd "/home/devy/dotfiles/config/stow/kitty/.config/kitty" && tmux rename-window "vk" && nvim "kitty.conf"'
+# BM: vk|/home/devy/dotfiles/config/stow/global/kitty/.config/kitty|2026-05-05T22:09:35-07:00|2026-11-30T12:09:17-08:00|vk|||kitty.conf
+alias vk='cd "/home/devy/dotfiles/config/stow/global/kitty/.config/kitty" && tmux rename-window "vk" && nvim "kitty.conf"' # /home/devy/dotfiles/config/stow/global/kitty/.config/kitty
 
 # BM: blog|/home/devy/Projects/dance-partner-vibes/app/backend|2026-05-11T11:52:10-07:00|2026-05-11T11:52:10-07:00||docker logs backend-backend-1 OC||
 alias blog='cd "/home/devy/Projects/dance-partner-vibes/app/backend" && docker logs backend-backend-1 OC'
@@ -142,8 +142,8 @@ alias dpmo='cd "/home/devy/Projects/dance-partner-vibes/app/expo/assets/images/m
 # BM: recap|/home/devy/Projects/recap|2026-05-18T15:01:07-07:00|2026-05-18T15:01:20-07:00|recap|||
 alias recap='cd "/home/devy/Projects/recap" && tmux rename-window "recap"'
 
-# BM: re|/home/devy/Projects/recap/recap-app|2026-05-24T10:55:06-07:00|2026-06-16T10:34:15-07:00|re||cw|./plan/tasks.md
-alias re='cd "/home/devy/Projects/recap/recap-app" && tmux rename-window "re" && cw && nvim "./plan/tasks.md"'
+# BM: re|/home/devy/Projects/rn/recap/recap|2026-05-24T10:55:06-07:00|2026-12-05T20:50:34-08:00|re|||
+alias re='cd "/home/devy/Projects/rn/recap/recap" && tmux rename-window "re"'
 
 # BM: reb|/home/devy/Projects/recap/recap-app/app/backend|2026-05-24T14:52:18-07:00|2026-05-24T14:52:18-07:00||||
 alias reb='cd "/home/devy/Projects/recap/recap-app/app/backend"'
@@ -363,4 +363,22 @@ alias rec='cd "/home/devy/Projects/recap/recap-app" && tmux rename-window "rec"'
 
 # BM: pho|/home/devy/Projects/clis/project-hub|2026-11-25T10:59:05-08:00|2026-11-25T10:59:05-08:00|ph|||
 alias pho='cd "/home/devy/Projects/clis/project-hub" && tmux rename-window "ph"'
+
+# BM: pcli|/home/devy/Projects/clis/prompter-cli|2026-11-27T14:47:34-08:00|2026-11-27T14:47:34-08:00|pcli|||
+alias pcli='cd "/home/devy/Projects/clis/prompter-cli" && tmux rename-window "pcli"'
+
+# BM: ee|/home/devy/Projects/rn/expo-expo|2026-11-28T13:27:19-08:00|2026-12-01T23:41:03-08:00|ee|||
+alias ee='cd "/home/devy/Projects/rn/expo-expo" && tmux rename-window "ee"'
+
+# BM: omp|/home/devy/Projects/omarchy_plugins|2026-12-05T11:50:06-08:00|2026-12-05T11:50:06-08:00|omp|||
+alias omp='cd "/home/devy/Projects/omarchy_plugins" && tmux rename-window "omp"'
+
+# BM: oms|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-12-05T11:52:01-08:00|2026-12-05T11:52:01-08:00|oms|||/home/devy/dotfiles/config/stow/omarchyos/omarchy/.config/omarchy/shell.json
+alias oms='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "oms" && nvim "/home/devy/dotfiles/config/stow/omarchyos/omarchy/.config/omarchy/shell.json"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
+
+# BM: tgu|/home/devy/Projects/omarchy_plugins/tokengauge-omarchy|2026-12-05T20:11:22-08:00|2026-12-05T20:11:22-08:00|tgu|||
+alias tgu='cd "/home/devy/Projects/omarchy_plugins/tokengauge-omarchy" && tmux rename-window "tgu"'
+
+# BM: tt|/home/devy/Projects/rn/timer-timer|2026-12-06T13:20:02-08:00|2026-12-06T13:20:02-08:00|tt|||
+alias tt='cd "/home/devy/Projects/rn/timer-timer" && tmux rename-window "tt"'
 
