@@ -319,9 +319,9 @@ set("n", "<leader>is", file_utils.implement_simple, { desc = "implement simple p
 
 set(
   "n",
-  "<leader>ik",
-  file_utils.implement_at_file_path_kiro,
-  { desc = 'Copy file path and line number adds the word "implement"' }
+  "<leader>im",
+  file_utils.implement_at_function_at_path,
+  { desc = "Implement function at cursor" }
 )
 
 -- set("n", "<leader>il", file_utils.copy_file_path, { desc = "Copy file path and line number" })
