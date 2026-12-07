@@ -71,6 +71,7 @@
   "super-tab.nvim": { "branch": "master", "commit": "7b923eff91e5b229faa2038cb932cacebfa2e60b" },
   "telescope.nvim": { "branch": "master", "commit": "40aedd8a68c78a656a10a8d62d80c54af59420fb" },
   "text-case.nvim": { "branch": "main", "commit": "e898cfd46fa6cde0e83abb624a16e67d2ffc6457" },
+  "tmux.nvim": { "branch": "main", "commit": "ee875d76f2c06fa36ace1d0bc5fba470ccad80a0" },
   "todo-comments.nvim": { "branch": "main", "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668" },
   "togglr.nvim": { "branch": "main", "commit": "afd663eb8bbf7233ce0d97d6874f3bec97812408" },
   "tokyonight.nvim": { "branch": "main", "commit": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6" },

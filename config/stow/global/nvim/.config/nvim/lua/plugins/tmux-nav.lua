@@ -1,22 +1,20 @@
-return {}
--- return {
---   "christoomey/vim-tmux-navigator",
---   init = function()
---     vim.g.tmux_navigator_no_mappings = 1
---   end,
---   cmd = {
---     "TmuxNavigateLeft",
---     "TmuxNavigateDown",
---     "TmuxNavigateUp",
---     "TmuxNavigateRight",
---     "TmuxNavigatePrevious",
---     "TmuxNavigatorProcessList",
---   },
---   keys = {
---     { "<C-h>", "<CMD><C-U>TmuxNavigateLeft<CR>" },
---     -- { "<C-j>", "<CMD><C-U>TmuxNavigateDown<CR>" },
---     { "<C-k>", "<CMD><C-U>TmuxNavigateUp<CR>" },
---     { "<C-l>", "<CMD><C-U>TmuxNavigateRight<CR>" },
---     { "<C-\\>", "<CMD><C-U>TmuxNavigatePrevious<CR>" },
---   },
--- }
+-- Seamless Ctrl+hjkl navigation between nvim windows and tmux panes
+-- https://github.com/aserowy/tmux.nvim
+-- tmux side: TPM plugin aserowy/tmux.nvim in ~/.config/tmux/tmux.conf
+-- <C-hjkl> keymaps live in config/keymaps.lua (LazyVim's defaults would override them here)
+return {
+  "aserowy/tmux.nvim",
+  event = "VeryLazy",
+  opts = {
+    copy_sync = { enable = false },
+    navigation = {
+      cycle_navigation = false, -- at the edge of nvim, hand off to tmux instead of wrapping
+      enable_default_keybindings = false,
+      persist_zoom = false,
+    },
+    resize = {
+      -- Default is <M-hjkl>, which collides with tmux window switching (M-h / M-l)
+      enable_default_keybindings = false,
+    },
+  },
+}

@@ -144,8 +144,29 @@ set("n", "<leader>k", function()
 end, { desc = "Hover documentation", noremap = true })
 
 -- Buffer navigation
-set("n", "<C-H>", "<cmd>bprevious<cr>", { desc = "Go to previous buffer", noremap = true })
-set("n", "<C-L>", "<cmd>bnext<cr>", { desc = "Go to next buffer", noremap = true })
+-- Window/pane navigation via tmux.nvim (see plugins/tmux-nav.lua)
+-- Set here so they override LazyVim's default <C-hjkl> window maps, which never hand off to tmux
+set("n", "<C-h>", function() require("tmux").move_left() end, { desc = "Go to left window/pane" })
+set("n", "<C-j>", function() require("tmux").move_bottom() end, { desc = "Go to lower window/pane" })
+set("n", "<C-k>", function() require("tmux").move_top() end, { desc = "Go to upper window/pane" })
+set("n", "<C-l>", function() require("tmux").move_right() end, { desc = "Go to right window/pane" })
+
+-- Same navigation from inside the claudecode.nvim terminal (in terminal mode every key goes to Claude).
+-- Scoped to Claude's terminal so other terminal apps keep their <C-hjkl>.
+vim.api.nvim_create_autocmd("TermOpen", {
+  group = vim.api.nvim_create_augroup("claude_term_nav", { clear = true }),
+  callback = function(ev)
+    if not vim.api.nvim_buf_get_name(ev.buf):match("claude") then
+      return
+    end
+    for key, move in pairs({ h = "move_left", j = "move_bottom", k = "move_top", l = "move_right" }) do
+      set("t", "<C-" .. key .. ">", function()
+        vim.cmd.stopinsert()
+        vim.schedule(function() require("tmux")[move]() end)
+      end, { buffer = ev.buf, desc = "Leave Claude terminal: " .. move })
+    end
+  end,
+})
 set("n", "<Tab>", "<cmd>bnext<cr>", { desc = "Next buffer", noremap = true })
 set("n", "<S-Tab>", "<cmd>bprevious<cr>", { desc = "Previous buffer", noremap = true })
 
