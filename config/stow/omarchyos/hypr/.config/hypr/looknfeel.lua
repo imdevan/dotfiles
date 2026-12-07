@@ -18,26 +18,27 @@ end
 hl.config({
   general = {
     gaps_in = 4,
-    gaps_out = 8,
+    -- gaps_out = 8,
     -- gaps_out = 4,
     -- gaps_in = 0,
+    gaps_out = 22,
     -- gaps_out = 40,
     -- gaps_in = 8,
     -- gaps_out = 0,
     -- border_size = 0,
-    border_size = 1,
-    -- border_size = 2,
+    -- border_size = 1,
+    border_size = 2,
     -- gaps_in = 8, gaps_out = 64, border_size = 2,
 
     col = {
       -- active_border = "rgba(52CFFFFF)", -- baby blue
       -- active_border = "rgba(94C7C8FF)", -- lighter blue
       -- active_border = "rgba(FD79F9FF)", -- pink
-      -- active_border = "rgba(FEC4FF80)", -- light pink
+      active_border = "rgba(FEC4FF80)", -- light pink
       -- active_border = "rgba(E2C264FF)", -- yellow
       -- active_border = "rgba(4aeb85FF)", -- green
-      active_border = theme_active_border("90"), -- theme color at 60% opacity
-      inactive_border = "rgba(FFFFFF19)",        -- clear
+      -- active_border = theme_active_border("90"), -- theme color at 60% opacity
+      inactive_border = "rgba(FFFFFF19)", -- clear
       -- inactive_border = "rgba(000000aa)",
       -- inactive_border = "rgba(000000ff)", -- black
     },
@@ -54,6 +55,8 @@ hl.config({
   decoration = {
     -- Use round window corners
     -- rounding = 0, 4, 12, 16
+    -- rounding = 0,
+    -- rounding = 4,
     rounding = 8,
     rounding_power = 4.0,
 
