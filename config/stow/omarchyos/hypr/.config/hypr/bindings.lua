@@ -54,6 +54,11 @@ rebind("F9", "File manager", { launch = "nautilus --new-window", focus = "org.gn
 rebind("F10", "Chromium", "omarchy-launch-or-focus chromium")
 -- rebind("F12", "Kiro run", scripts .. "kiro-run.sh")
 
+-- Dictation push-to-talk (Omarchy's default is F9, which is taken above)
+hl.unbind("F7")
+o.bind("F7", "Start dictation (push-to-talk)", "voxtype record start")
+o.bind("F7", "Stop dictation (push-to-talk)", "voxtype record stop", { release = true })
+
 -- Work sessions
 rebind("SUPER + SHIFT + G", "Get to work", scripts .. "get-to-work.sh") -- was: Signal
 rebind("SUPER + SHIFT + E", "End work", scripts .. "end-work.sh")       -- was: Email
