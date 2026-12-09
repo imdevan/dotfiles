@@ -8,26 +8,49 @@ local IMPLEMENT_TASK_PROMPT =
 
 -- local IMPLEMENT_TASK_PROMPT = "implement this task, and only this task, and mark complete if appropriate: "
 
--- Add the current file (at the cursor line, or the whole file when whole_file is true)
--- to Claude Code's context via :ClaudeCodeAdd
-local function add_to_claude(whole_file)
-  local filepath = fn.expand("%:p")
-  if filepath == "" then
+local POLL_MS = 200
+local STARTUP_TIMEOUT_MS = 30000
+-- Time between Claude connecting and its input box accepting text
+local READY_DELAY_MS = 1000
+
+-- Type text into the Claude Code terminal and submit it, starting Claude first if needed
+local function submit_to_claude(text)
+  local terminal = require("claudecode.terminal")
+  local running = terminal.get_active_terminal_bufnr() ~= nil
+
+  local function submit()
+    if not terminal.send_to_terminal(vim.trim(text)) then
+      vim.notify("Could not send to Claude, prompt is still on the clipboard", vim.log.levels.WARN)
+    end
+  end
+
+  -- Opens or reveals the terminal without leaving the current window
+  terminal.ensure_visible()
+
+  if running then
+    submit()
     return
   end
-  local line = api.nvim_win_get_cursor(0)[1]
-  local cmd = whole_file and { "ClaudeCodeAdd", filepath } or { "ClaudeCodeAdd", filepath, line, line }
-  local ok, err = pcall(vim.cmd, table.concat(cmd, " "))
-  if not ok then
-    vim.notify("ClaudeCodeAdd failed: " .. tostring(err), vim.log.levels.WARN)
+
+  local waited = 0
+  local function wait_for_claude()
+    if require("claudecode").is_claude_connected() then
+      vim.defer_fn(submit, READY_DELAY_MS)
+    elseif waited < STARTUP_TIMEOUT_MS then
+      waited = waited + POLL_MS
+      vim.defer_fn(wait_for_claude, POLL_MS)
+    else
+      vim.notify("Claude did not connect, prompt is still on the clipboard", vim.log.levels.WARN)
+    end
   end
+  wait_for_claude()
 end
 
--- Copy a prompt to the clipboard, notify, and add the current file to Claude's context
-local function send(content, msg, whole_file)
+-- Copy a prompt to the clipboard and submit it to Claude Code
+local function send(content, msg)
   fn.setreg("+", content)
   vim.notify(msg, vim.log.levels.INFO)
-  add_to_claude(whole_file)
+  submit_to_claude(content)
 end
 
 -- "Implement" at file path
@@ -83,7 +106,7 @@ function M.implement_simple()
 
   local content = "this file contains a high level plan. read it and execute it: " .. filepath .. "\n"
 
-  send(content, "Implement simple plan copied", true)
+  send(content, "Implement simple plan copied")
 end
 
 function M.implement_at_file_path_kiro()
