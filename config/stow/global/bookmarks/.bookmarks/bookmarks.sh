@@ -73,8 +73,8 @@ alias notes='cd "/home/devy/Projects/dotfiles-for-web-devs-presentation/notes"'
 # BM: dno|/home/devy/Projects/dotfiles-for-web-devs-presentation/notes|2026-03-11T01:43:37-07:00|2026-03-11T01:43:49-07:00|dno|||
 alias dno='cd "/home/devy/Projects/dotfiles-for-web-devs-presentation/notes" && tmux rename-window "dno"'
 
-# BM: vnk|/home/devy/dotfiles/config/stow/nvim/.config/nvim|2026-03-13T14:34:20-07:00|2026-06-26T11:31:52-07:00|vn|||./lua/config/keymaps.lua
-alias vnk='cd "/home/devy/dotfiles/config/stow/nvim/.config/nvim" && tmux rename-window "vn" && nvim "./lua/config/keymaps.lua"'
+# BM: vnk|/home/devy/dotfiles|2026-03-13T14:34:20-07:00|2026-12-09T12:41:37-08:00|vnk|||config/stow/global/nvim/.config/nvim/lua/config/keymaps.lua
+alias vnk='cd "/home/devy/dotfiles" && tmux rename-window "vnk" && nvim "config/stow/global/nvim/.config/nvim/lua/config/keymaps.lua"' # /home/devy/dotfiles
 
 # BM: book|/home/devy/Projects/playground/bookmark|2026-03-17T13:52:06-07:00|2026-03-17T13:52:06-07:00|book|||plan/plan.md
 alias book='cd "/home/devy/Projects/playground/bookmark" && tmux rename-window "book" && nvim "plan/plan.md"' # bookmark project
