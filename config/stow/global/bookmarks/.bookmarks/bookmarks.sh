@@ -202,9 +202,6 @@ alias np='cd "/home/devy/.config/nvim/lua/plugins"'
 # BM: vids|/home/devy/Videos|2026-06-24T09:58:28-07:00|2026-06-24T09:58:28-07:00|vids|||
 alias vids='cd "/home/devy/Videos" && tmux rename-window "vids"'
 
-# BM: a|/home/devy/Projects/The Wheel/a|2026-06-26T21:56:54-07:00|2026-06-26T21:56:54-07:00||||
-alias a='cd "/home/devy/Projects/The Wheel/a"'
-
 # BM: ideas|/home/devy/Documents/Obsidian Vault|2026-06-27T09:10:15-07:00|2026-07-09T17:52:51-07:00|ideas|||./todo/Project Ideas.md
 alias ideas='cd "/home/devy/Documents/Obsidian Vault" && tmux rename-window "ideas" && nvim "./todo/Project Ideas.md"'
 
@@ -232,7 +229,7 @@ alias down='cd "/home/devy/Downloads" && tmux rename-window "down"'
 # BM: gdocs|/home/devy/Projects/clis/go-cli-docs|2026-07-06T12:42:05-07:00|2026-07-06T12:42:05-07:00|gdocs|||
 alias gdocs='cd "/home/devy/Projects/clis/go-cli-docs" && tmux rename-window "gdocs"'
 
-# BM: vt|/home/devy/dotfiles|2026-07-08T13:04:02-07:00|2026-11-04T10:40:21-08:00|vt|||config/stow/global/tmux/.config/tmux/tmux.conf
+# BM: vt|/home/devy/dotfiles|2026-07-08T13:04:02-07:00|2026-12-07T15:37:35-08:00|vt|||config/stow/global/tmux/.config/tmux/tmux.conf
 alias vt='cd "/home/devy/dotfiles" && tmux rename-window "vt" && nvim "config/stow/global/tmux/.config/tmux/tmux.conf"' # /home/devy/dotfiles
 
 # BM: gopack|/home/devy/Projects/clis/go-cli-package|2026-07-08T13:42:09-07:00|2026-07-08T13:42:09-07:00||||
@@ -381,4 +378,7 @@ alias tgu='cd "/home/devy/Projects/omarchy_plugins/tokengauge-omarchy" && tmux r
 
 # BM: tt|/home/devy/Projects/rn/timer-timer|2026-12-06T13:20:02-08:00|2026-12-06T13:20:02-08:00|tt|||
 alias tt='cd "/home/devy/Projects/rn/timer-timer" && tmux rename-window "tt"'
+
+# BM: hcb|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-12-07T15:32:03-08:00|2026-12-07T15:32:03-08:00|hcb|||bindings.lua
+alias hcb='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcb" && nvim "bindings.lua"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
 
