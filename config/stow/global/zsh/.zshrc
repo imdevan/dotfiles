@@ -30,8 +30,8 @@ defer_plugins \
   atinit"zicompinit; zicdreplay" Aloxaf/fzf-tab \
   zsh-users/zsh-autosuggestions \
   zsh-users/zsh-history-substring-search \
-  OMZP::web-search \
   zsh-users/zsh-syntax-highlighting # must be last: wraps widgets defined before it
+  # atload'alias ask="$HOME/.functions/scripts/ask.zsh"' OMZP::web-search \
 
 # Completion settings
 # ================================================================================
