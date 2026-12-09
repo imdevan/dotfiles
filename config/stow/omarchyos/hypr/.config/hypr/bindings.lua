@@ -15,6 +15,7 @@ end
 -- ================================================================================
 hl.unbind("CTRL + ALT + J")
 hl.unbind("CTRL + ALT + H")
+hl.unbind("CTRL + ALT + + SHIFT + R")
 hl.unbind("CTRL + SHIFT + Q")
 hl.unbind("SUPER + G")         -- was: toggle window grouping
 hl.unbind("SUPER + SHIFT + B") -- was: Browser
