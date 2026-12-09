@@ -337,8 +337,13 @@ multi_set("n", "oo", text_utils.new_dash_line, { desc = "New line with dash (res
 -- Open justfile
 set("n", "<leader>j", file_utils.open_justfile, { desc = "Open justfile" })
 
+
+-- Ai tools
+-- ========================================================================================================================
+-- Imlement
 set("n", "<leader>ii", ai_utils.implement_at_file_path, { desc = "implement task" })
 set("n", "<leader>is", ai_utils.implement_simple, { desc = "implement simple plan" })
+
 
 set(
   "n",
@@ -357,7 +362,14 @@ set(
   { desc = "Create high level tasks for feature at cursor" }
 )
 
+-- Claude management
+-- ctrl+shift+C
+-- if claude is not open, open. if open, clear chat and close
+-- Also mapped in terminal mode so it works from inside the Claude terminal
+multi_set("n,t", "<C-S-c>", ai_utils.open_or_clear, { desc = "Open Claude, or clear chat and close" })
+
 -- Copy file path and line number(s)
+-- ========================================================================================================================
 set("n", "<leader>fP", file_utils.copy_full_file_path, { desc = "Copy full file path and line number" })
 multi_set("v", "<leader>fp", file_utils.copy_file_path_range, { desc = "Copy file path and line range" })
 

@@ -159,4 +159,23 @@ function M.feature_task_prompt_high_level()
   )
 end
 
+-- If the Claude terminal is not visible, open (or reveal) and focus it.
+-- If it is visible, clear the chat and hide it; the process keeps running so reopening is instant.
+function M.open_or_clear()
+  local terminal = require("claudecode.terminal")
+  local bufnr = terminal.get_active_terminal_bufnr()
+  local visible = bufnr ~= nil and api.nvim_buf_is_valid(bufnr) and fn.bufwinid(bufnr) ~= -1
+
+  if not visible then
+    terminal.open()
+    return
+  end
+
+  if not terminal.send_to_terminal("/clear") then
+    vim.notify("Could not clear Claude chat", vim.log.levels.WARN)
+  end
+  -- Hides the visible terminal window without killing the process
+  terminal.simple_toggle()
+end
+
 return M
