@@ -68,6 +68,16 @@ for group in "${stow_groups[@]}"; do
 done
 
 
+# install omarchy shell plugins
+# ========================================================================================================================
+# runs after stow so ~/.config/omarchy/plugins points into dotfiles; already-installed plugins are skipped
+if [[ $IS_ARCH == true ]] && command -v omarchy >/dev/null; then
+  grep -vE '^\s*(#|$)' ~/dotfiles/config/packages/omarchy-plugins | while read -r url; do
+    omarchy plugin add "$url" --yes </dev/null || true
+  done
+fi
+
+
 # set zsh as the login shell
 # ========================================================================================================================
 zsh_path=$(command -v zsh)
