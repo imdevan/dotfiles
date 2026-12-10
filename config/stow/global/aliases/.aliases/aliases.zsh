@@ -12,7 +12,7 @@ aliases() {
 	else
 		command aliases "$@"
 	fi
-	source /home/devy/.aliases/aliases.zsh
+	source /Users/devy/.aliases/aliases.zsh
 }
 
 # Interactive alias navigation function
@@ -50,7 +50,6 @@ alias -g H2="| head -25"
 alias -g A="| tail"
 alias -g A2="| tail -25"
 alias -g OC="| tee /dev/tty | omni_copy" # copy output to clipboard and terminal
-alias bri="brew install"
 alias bric="brew install --cask"
 alias brui="brew uninstall"
 alias brs="bun run reset:seed"
@@ -455,3 +454,5 @@ alias yo="tms yo"
 alias bla="bun build:linux:arch"
 alias r2="re2 && lg"
 alias brg="bun run generate:seed"
+alias bio="bun ios:device"
+
