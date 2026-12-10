@@ -18,8 +18,11 @@ clock='#[fg=color15,bg=default]#[bg=color15,fg=color0]#[fg=color15,bg=defa
 dir='#[fg=color13,bg=default]#[fg=color0,bg=color13]󰉋 #[fg=color13,bg=default] #(sh ~/.tmux/scripts/status_path.sh "#{pane_current_path}" "#{@status_path_max_chars}" "#{@status_path_preserve_separators}") '
 
 # Inactive window format
-inactive_window_format='#[fg=color15,bg=default] #I #W '
-current_window_format='#[fg=color5,bg=default]#[fg=color0,bg=color5]#I #W#[fg=color5,bg=default]'
+# Claude Code spinner (set by ~/.claude/hooks/tmux-spinner.sh)
+spin='#{?@claude_spin, #{@claude_spin},}'
+
+inactive_window_format='#[fg=color15,bg=default] #I #W'"${spin}"' '
+current_window_format='#[fg=color5,bg=default]#[fg=color0,bg=color5]#I #W'"${spin}"'#[fg=color5,bg=default]'
 
 # Large status right (all elements)
 app='#[fg=color9]#[fg=color0,bg=color9] #[fg=color9,bg=default]#{E:@catppuccin_application_text}  '
