@@ -366,7 +366,7 @@ set(
 -- ctrl+shift+C
 -- if claude is not open, open. if open, clear chat and close
 -- Also mapped in terminal mode so it works from inside the Claude terminal
-multi_set("n,t", "<C-S-c>", ai_utils.open_or_clear, { desc = "Open Claude, or clear chat and close" })
+multi_set("n,t", "<C-M-a>", ai_utils.open_or_clear, { desc = "Open Claude, and clear chat and close" })
 
 -- Copy file path and line number(s)
 -- ========================================================================================================================
