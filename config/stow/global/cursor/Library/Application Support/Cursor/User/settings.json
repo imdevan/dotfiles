@@ -274,6 +274,6 @@
   "cursor.inlineDiff.mode": "unified",
   "cursor.composer.queueMessageDefaultBehavior": "send",
   "cursor.composer.shouldChimeAfterChatFinishes": true,
-  "update.releaseTrack": "prerelease",
+  "update.releaseTrack": "stable",
   "cursor.composer.usageSummaryDisplay": "always"
 }
