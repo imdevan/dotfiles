@@ -20,6 +20,9 @@ brew "colima"
 brew "docker"
 # Isolated development environments using Docker
 brew "docker-compose"
+
+brew "docker-buildx"
+
 # Easiest way to build and release mobile apps
 brew "fastlane"
 # Simple, fast and user-friendly alternative to find
@@ -56,3 +59,4 @@ vscode "aaronyoung.dark-synthwave-vscode"
 vscode "asvetliakov.vscode-neovim"
 vscode "chakrounanas.turbo-console-log"
 vscode "tinkertrain.theme-panda"
+
