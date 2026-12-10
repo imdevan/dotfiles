@@ -1,10 +1,15 @@
-omarchy plugin add https://github.com/SirJul1337/omarchy-lock-explorer.git --enable
-omarchy plugin add https://github.com/lgse/sandman.git --enable
-omarchy plugin add https://github.com/jankeesvw/omarchy-downloads.git --enable
-omarchy plugin add https://github.com/andreas-bylund/omarchy-ledge.git --enable
-omarchy plugin add https://github.com/awkent01/omarchy-touchpad-widget.git --enable
-omarchy plugin add https://github.com/andreas-bylund/omarchy-ledge.git --enable
-omarchy plugin add https://github.com/BibekBhusal0/omarchy-focusd.git --enable
-omarchy plugin add https://github.com/jrmmhm/omarchy-pocket.git --enable
-omarchy plugin add https://github.com/9khaledSayed/omarchy-task-manager.git --enable
-omarchy plugin add https://github.com/bwz-kk/omarchy-vibrance.git --enable
+# Omarchy shell plugins (git URLs), installed by setup/boot_strap.sh.
+# Placement and enablement live in stow/omarchyos/omarchy/.config/omarchy/shell.json.
+# Own plugins (e.g. dev.tayters.tokengauge) are symlinks tracked in the stow tree instead.
+https://github.com/SirJul1337/omarchy-lock-explorer.git
+https://github.com/lgse/sandman.git
+https://github.com/jankeesvw/omarchy-downloads.git
+https://github.com/andreas-bylund/omarchy-ledge.git
+https://github.com/awkent01/omarchy-touchpad-widget.git
+https://github.com/BibekBhusal0/omarchy-focusd.git
+https://github.com/jrmmhm/omarchy-pocket.git
+https://github.com/9khaledSayed/omarchy-task-manager.git
+https://github.com/bwz-kk/omarchy-vibrance.git
+https://github.com/danexpo/hyprcrt.git
+https://github.com/aashbury/voxhud.git
+git@github.com:imdevan/glassy.bar.git
