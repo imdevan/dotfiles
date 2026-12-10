@@ -97,5 +97,9 @@
         ]
       }
     ]
+  },
+  "env": {
+    "EDITOR": "nvim",
+    "VISUAL": "nvim"
   }
 }

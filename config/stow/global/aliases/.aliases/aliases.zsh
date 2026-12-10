@@ -455,4 +455,4 @@ alias bla="bun build:linux:arch"
 alias r2="re2 && lg"
 alias brg="bun run generate:seed"
 alias bio="bun ios:device"
-
+alias bipi="bun ios:prod:install"
