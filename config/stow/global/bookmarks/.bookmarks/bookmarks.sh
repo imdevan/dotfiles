@@ -151,8 +151,8 @@ alias reb='cd "/home/devy/Projects/recap/recap-app/app/backend"'
 # BM: ree|/home/devy/Projects/recap/recap-app/app/expo|2026-05-24T15:01:00-07:00|2026-05-24T15:01:00-07:00||||
 alias ree='cd "/home/devy/Projects/recap/recap-app/app/expo"'
 
-# BM: re2|/home/devy/Projects/recap/recap-2|2026-05-26T15:58:29-07:00|2026-05-26T15:58:47-07:00|re2|cw||
-alias re2='cd "/home/devy/Projects/recap/recap-2" && tmux rename-window "re2" && cw'
+# BM: re2|/home/devy/Projects/rn/recap/recap2|2026-05-26T15:58:29-07:00|2026-12-10T14:45:41-08:00|re2|||
+alias re2='cd "/home/devy/Projects/rn/recap/recap2" && tmux rename-window "re2"'
 
 # BM: ree2|/home/devy/Projects/recap/recap-2/app/expo|2026-05-26T16:32:42-07:00|2026-05-26T16:32:42-07:00||||
 alias ree2='cd "/home/devy/Projects/recap/recap-2/app/expo"'
@@ -381,4 +381,16 @@ alias tt='cd "/home/devy/Projects/rn/timer-timer" && tmux rename-window "tt"'
 
 # BM: hcb|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-12-07T15:32:03-08:00|2026-12-07T15:32:03-08:00|hcb|||bindings.lua
 alias hcb='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcb" && nvim "bindings.lua"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
+
+# BM: click|/home/devy/Projects/clicky|2026-12-10T12:59:46-08:00|2026-12-10T13:03:32-08:00|click|||
+alias click='cd "/home/devy/Projects/clicky" && tmux rename-window "click"'
+
+# BM: hcm|/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-12-10T13:01:59-08:00|2026-12-10T13:01:59-08:00|hcm|||monitors.lua
+alias hcm='cd "/home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcm" && nvim "monitors.lua"' # /home/devy/dotfiles/config/stow/omarchyos/hypr/.config/hypr
+
+# BM: clck|/home/devy/Projects/clicky|2026-12-10T13:03:26-08:00|2026-12-10T13:03:26-08:00|clck|||
+alias clck='cd "/home/devy/Projects/clicky" && tmux rename-window "clck"'
+
+# BM: ael|/home/devy/Projects/omarchy_plugins/aether-login|2026-12-10T14:36:08-08:00|2026-12-10T14:36:08-08:00|ael|||
+alias ael='cd "/home/devy/Projects/omarchy_plugins/aether-login" && tmux rename-window "ael"'
 
