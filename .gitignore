@@ -5,3 +5,8 @@
 
 # Zsh compiled files
 **/*.zwc
+
+# Omarchy plugins: third-party plugins are installed from config/packages/omarchy-plugins,
+# not tracked here. Your own plugins are symlinks to their repos in ~/Projects; un-ignore them below.
+/config/stow/omarchyos/omarchy/.config/omarchy/plugins/*
+!/config/stow/omarchyos/omarchy/.config/omarchy/plugins/dev.tayters.tokengauge
