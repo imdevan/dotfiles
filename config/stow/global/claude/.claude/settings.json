@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/tmux-attention.sh on"
+            "command": "~/.claude/hooks/tmux-attention.sh done"
           }
         ]
       },
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/tmux-attention.sh on"
+            "command": "~/.claude/hooks/tmux-attention.sh mark"
           }
         ]
       },
@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/tmux-attention.sh off"
+            "command": "~/.claude/hooks/tmux-attention.sh arm"
           }
         ]
       },
@@ -74,7 +74,25 @@
         "hooks": [
           {
             "type": "command",
+            "command": "~/.claude/hooks/tmux-attention.sh disarm"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "~/.claude/hooks/tmux-spinner.sh stop"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/tmux-attention.sh disarm"
           }
         ]
       }

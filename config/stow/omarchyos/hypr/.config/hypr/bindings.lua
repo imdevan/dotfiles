@@ -31,7 +31,7 @@ hl.unbind("SUPER + ?")         -- was: 1Password
 rebind("SUPER + CTRL + SPACE", "Next background", "omarchy-theme-bg-next")
 rebind("SUPER + CTRL + O", "Hardware menu", "omarchy-menu toggle hardware")
 rebind("SUPER + SHIFT + K", "Show key bindings", "omarchy-menu-keybindings")
-rebind("SUPER + SHIFT + R", "Reload Hyprland", "hyprctl reload")
+-- SUPER + SHIFT + R was "Reload Hyprland"; now used by clicky (see Macros below)
 rebind("SUPER + SHIFT + Q", "Close all windows", "omarchy-hyprland-window-close-all")
 
 -- Default browser
@@ -66,6 +66,10 @@ rebind("SUPER + SHIFT + E", "End work", scripts .. "end-work.sh")       -- was: 
 -- Notes
 rebind("SUPER + SHIFT + N", "Quick note", { launch = "xdg-terminal-exec zsh -ic qn" }) -- was: Editor
 
+-- Macros (clicky)
+rebind("SUPER + R", "Record macro 'do the thing' (toggle)", [[clicky toggle-record "do the thing"]])
+rebind("SUPER + SHIFT + R", "Play macro 'do the thing'", [[clicky play "do the thing"]])
+--
 -- Focus / swap (vim keys)
 -- ================================================================================
 rebind("SUPER + H", "Move window focus left", hl.dsp.focus({ direction = "l" }))

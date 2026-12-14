@@ -18,7 +18,9 @@ return {
     },
     resize = {
       -- Default is <M-hjkl>, which collides with tmux window switching (M-h / M-l)
-      enable_default_keybindings = false,
+      enable_default_keybindings = false, -- remapped to Ctrl+Shift+hjkl in config/keymaps.lua
+      resize_step_x = 5,
+      resize_step_y = 2,
     },
   },
 }

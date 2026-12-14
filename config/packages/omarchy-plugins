@@ -1,7 +1,6 @@
 # Omarchy shell plugins (git URLs), installed by setup/boot_strap.sh.
 # Placement and enablement live in stow/omarchyos/omarchy/.config/omarchy/shell.json.
 # Own plugins (e.g. dev.tayters.tokengauge) are symlinks tracked in the stow tree instead.
-https://github.com/SirJul1337/omarchy-lock-explorer.git
 https://github.com/lgse/sandman.git
 https://github.com/jankeesvw/omarchy-downloads.git
 https://github.com/andreas-bylund/omarchy-ledge.git

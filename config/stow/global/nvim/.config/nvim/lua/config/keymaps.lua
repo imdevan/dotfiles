@@ -158,6 +158,12 @@ set("n", "<C-M-S-j>", function() require("tmux").swap_bottom() end, { desc = "Sw
 set("n", "<C-M-S-k>", function() require("tmux").swap_top() end, { desc = "Swap window/pane up" })
 set("n", "<C-M-S-l>", function() require("tmux").swap_right() end, { desc = "Swap window/pane right" })
 
+-- Resize windows with Ctrl+Shift+hjkl (moves the border; resizes the tmux pane when there's no nvim split that way)
+set("n", "<C-S-h>", function() require("tmux").resize_left() end, { desc = "Resize window left" })
+set("n", "<C-S-j>", function() require("tmux").resize_bottom() end, { desc = "Resize window down" })
+set("n", "<C-S-k>", function() require("tmux").resize_top() end, { desc = "Resize window up" })
+set("n", "<C-S-l>", function() require("tmux").resize_right() end, { desc = "Resize window right" })
+
 -- Same navigation from inside the claudecode.nvim terminal (in terminal mode every key goes to Claude).
 -- Scoped to Claude's terminal so other terminal apps keep their <C-hjkl>.
 vim.api.nvim_create_autocmd("TermOpen", {
@@ -171,6 +177,11 @@ vim.api.nvim_create_autocmd("TermOpen", {
         vim.cmd.stopinsert()
         vim.schedule(function() require("tmux")[move]() end)
       end, { buffer = ev.buf, desc = "Leave Claude terminal: " .. move })
+    end
+    -- Resize the Claude window without leaving terminal mode
+    for key, resize in pairs({ h = "resize_left", j = "resize_bottom", k = "resize_top", l = "resize_right" }) do
+      set("t", "<C-S-" .. key .. ">", function() require("tmux")[resize]() end,
+        { buffer = ev.buf, desc = "Resize Claude window: " .. resize })
     end
   end,
 })
@@ -277,7 +288,12 @@ multi_set("n,x", "<leader>pc", markdown_utils.toggle_checkbox, { desc = "Toggle 
 -- Navigate unchecked checkboxes
 set("n", "<leader>]", markdown_utils.jump_to_next_unchecked_checkbox, { desc = "Next unchecked checkbox" })
 set("n", "<leader>[", markdown_utils.jump_to_prev_unchecked_checkbox, { desc = "Previous unchecked checkbox" })
-set("n", "<C-[>", "va[c", { desc = "Change around next []" })
+set("n", "<leader>p[", "can[", { desc = "Change around next []", remap = true })
+-- set("n", "<C-{>", "can[", { desc = "Change around next []", remap = true })
+
+-- csv <-> list (toggle)
+-- Convert comma seperated values seperated into list
+multi_set("n,x", "<leader>pL", text_utils.csv_to_list, { desc = "Toggle comma seperated values <-> list" })
 
 -- todo move to markdown only
 -- Toggle boldness
@@ -315,7 +331,7 @@ set("n", "<leader>gA", git_utils.lazy_nested_commit, { desc = "Lazy add & commit
 
 -- Logger
 -- TODO: find a better logging solution similar to turbo console_log
-set("n", "<leader>pL", js_console_log, { desc = "[C]onsole [L]og variable" })
+set("n", "<leader>p<M-l>", js_console_log, { desc = "[C]onsole [L]og variable" })
 
 -- Create space
 -- TODO: fix
@@ -471,9 +487,9 @@ set("n", "<C-c>", "gcc", { desc = "Toggle comment", remap = true })
 -- set("x", "<C-c>", "gc", { desc = "Toggle comment (visual)", remap = true })
 multi_set("x,v", "<C-c>", text_utils.comment_swap, { desc = "Toggle comment (swap)", remap = true })
 
--- Toggle link (C-k)
--- Wrap current word or selection in [<selection>](|), yank selection to default register
-multi_set("n,x", "<C-s-k>", markdown_utils.wrap_link, { desc = "Wrap word/selection in link" })
+-- Toggle link (C-S-k, visual only; normal-mode <C-S-k> resizes windows)
+-- Wrap selection in [<selection>](|), yank selection to default register
+set("x", "<C-S-k>", markdown_utils.wrap_link, { desc = "Wrap selection in link" })
 
 -- Zen mode
 multi_set("n,x", "<M-CR>", snacks.zen.zen, { desc = "Toggle zen" })

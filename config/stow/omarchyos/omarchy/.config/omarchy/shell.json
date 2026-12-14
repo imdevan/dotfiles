@@ -84,22 +84,8 @@
     "id": "glassy.bar"
   },
   "idle": {
-    "lock": 1200,
-    "screensaver": 1200
+    "lock": 30,
+    "screensaver": 30
   },
-  "plugins": [
-    {
-      "id": "io.github.sirjul1337.lock-explorer",
-      "tourSeen": true,
-      "openAs": "panel",
-      "design": "ghosts"
-    }
-  ],
-  "version": 1,
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer"
-  ]
+  "version": 1
 }

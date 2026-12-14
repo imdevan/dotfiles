@@ -25,7 +25,8 @@
   "radius": "pill",
   // "opacity": 0.4,
   // "background": "#000000",
-  "foreground": "#afffffff",
+  // "foreground": "#afffffff",
+  "foreground": "",
   "blur": true,
   "border": {
     "width": 0,

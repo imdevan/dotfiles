@@ -394,3 +394,6 @@ alias clck='cd "/home/devy/Projects/clicky" && tmux rename-window "clck"'
 # BM: ael|/home/devy/Projects/omarchy_plugins/aether-login|2026-12-10T14:36:08-08:00|2026-12-10T14:36:08-08:00|ael|||
 alias ael='cd "/home/devy/Projects/omarchy_plugins/aether-login" && tmux rename-window "ael"'
 
+# BM: styl|/home/devy/Projects/stylus|2026-12-14T11:07:34-08:00|2026-12-14T11:07:37-08:00|styl|||
+alias styl='cd "/home/devy/Projects/stylus" && tmux rename-window "styl"'
+

@@ -249,6 +249,99 @@ function M.new_dash_line()
   vim.cmd("startinsert!")
 end
 
+-- Toggle between comma separated values and a markdown list
+--   "a, b, c"  ->  "- a" / "- b" / "- c"
+--   "- a" / "- b" / "- c"  ->  "a, b, c"
+-- Normal mode: current line (or, on a list item, the surrounding list block
+-- at the same indent). Visual mode: every line in the selection.
+-- Indentation is preserved; empty values are dropped.
+local list_item_pattern = "^(%s*)[-*+]%s+(.*)$"
+local numbered_item_pattern = "^(%s*)%d+[.)]%s+(.*)$"
+
+local function parse_list_item(line)
+  local indent, text = line:match(list_item_pattern)
+  if not indent then
+    indent, text = line:match(numbered_item_pattern)
+  end
+  return indent, text
+end
+
+function M.csv_to_list()
+  local start_line, end_line
+  local mode = api.nvim_get_mode().mode
+  if mode:match("^[vV\22]") then
+    start_line, end_line = vim.fn.line("v"), vim.fn.line(".")
+    if start_line > end_line then
+      start_line, end_line = end_line, start_line
+    end
+    api.nvim_feedkeys(api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+  else
+    start_line = api.nvim_win_get_cursor(0)[1]
+    end_line = start_line
+
+    -- On a list item: grow to the contiguous list block at the same indent
+    local cur = api.nvim_buf_get_lines(0, start_line - 1, start_line, false)[1] or ""
+    local cur_indent = parse_list_item(cur)
+    if cur_indent then
+      local total = api.nvim_buf_line_count(0)
+      local function same_list(lnum)
+        local l = api.nvim_buf_get_lines(0, lnum - 1, lnum, false)[1] or ""
+        return parse_list_item(l) == cur_indent
+      end
+      while start_line > 1 and same_list(start_line - 1) do
+        start_line = start_line - 1
+      end
+      while end_line < total and same_list(end_line + 1) do
+        end_line = end_line + 1
+      end
+    end
+  end
+
+  local lines = api.nvim_buf_get_lines(0, start_line - 1, end_line, false)
+
+  -- List -> CSV when every non-blank line is a list item
+  local items, list_indent, all_items = {}, nil, true
+  for _, line in ipairs(lines) do
+    if not line:match("^%s*$") then
+      local indent, text = parse_list_item(line)
+      if not indent then
+        all_items = false
+        break
+      end
+      list_indent = list_indent or indent
+      text = vim.trim(text)
+      if text ~= "" then
+        table.insert(items, text)
+      end
+    end
+  end
+
+  if all_items and #items > 0 then
+    api.nvim_buf_set_lines(0, start_line - 1, end_line, false, { list_indent .. table.concat(items, ", ") })
+    api.nvim_win_set_cursor(0, { start_line, 0 })
+    return
+  end
+
+  -- CSV -> list
+  local result = {}
+  for _, line in ipairs(lines) do
+    local indent = line:match("^%s*") or ""
+    for _, value in ipairs(vim.split(line, ",", { plain = true })) do
+      value = vim.trim(value)
+      if value ~= "" then
+        table.insert(result, indent .. "- " .. value)
+      end
+    end
+  end
+
+  if #result == 0 then
+    return
+  end
+
+  api.nvim_buf_set_lines(0, start_line - 1, end_line, false, result)
+  api.nvim_win_set_cursor(0, { start_line, 0 })
+end
+
 -- Trim whitespace around selected text
 function M.trim_whitespace()
   -- Yank the visual selection to register z
