@@ -397,3 +397,12 @@ alias ael='cd "/home/devy/Projects/omarchy_plugins/aether-login" && tmux rename-
 # BM: styl|/home/devy/Projects/stylus|2026-12-14T11:07:34-08:00|2026-12-14T11:07:37-08:00|styl|||
 alias styl='cd "/home/devy/Projects/stylus" && tmux rename-window "styl"'
 
+# BM: tgo|/home/devy/Projects/omarchy_plugins/tokengauge-omarchy|2026-12-14T12:34:57-08:00|2026-12-14T12:34:57-08:00|tgo|||
+alias tgo='cd "/home/devy/Projects/omarchy_plugins/tokengauge-omarchy" && tmux rename-window "tgo"'
+
+# BM: styld|/home/devy/Projects/stylus-dev|2026-12-14T13:30:47-08:00|2026-12-14T13:30:47-08:00|styld|||
+alias styld='cd "/home/devy/Projects/stylus-dev" && tmux rename-window "styld"'
+
+# BM: playh|/home/devy/Projects/chrome_ext/playlist_hero|2026-12-14T17:31:23-08:00|2026-12-14T17:31:29-08:00|playh|||
+alias playh='cd "/home/devy/Projects/chrome_ext/playlist_hero" && tmux rename-window "playh"'
+
