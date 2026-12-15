@@ -23,4 +23,14 @@ return {
       resize_step_y = 2,
     },
   },
+  config = function(_, opts)
+    require("tmux").setup(opts)
+    -- Hand off to tmux with select-pane (no -Z) so leaving a zoomed tmux pane unzooms it
+    local tmux = require("tmux.wrapper.tmux")
+    local dirs = { h = "L", j = "D", k = "U", l = "R" }
+    tmux.change_pane = function(direction)
+      tmux.execute({ "select-pane", "-t", os.getenv("TMUX_PANE"), "-" .. dirs[direction] })
+      vim.o.laststatus = vim.o.laststatus
+    end
+  end,
 }
