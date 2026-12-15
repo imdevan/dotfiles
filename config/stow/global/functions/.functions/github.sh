@@ -86,7 +86,7 @@ function new_repo() {
 
   # Create the repo on GitHub if it doesn't exist
   if ! gh repo view "${username}/${repo_name}" >/dev/null 2>&1; then
-    gh repo create "$repo_name" --public --source=. || return 1
+    gh repo create "$repo_name" "$visibility" --source=. || return 1
   else
     echo "Repository ${username}/${repo_name} already exists on GitHub. Skipping creation..."
   fi
@@ -326,25 +326,28 @@ alias casu="checkout_and_set_upstream"
 #     then moves the current remote origin to upstream if present
 #     then sets the current branch to origin / main of the new repo
 #     then enables github pages a -p flag is passed
+#     creates a private repo if --private or -r is passed (public by default)
 # Usage:
-#   create_repo new-repo-name [-p] # Creates new repo "new-repo-name"
-#   create_repo -p new-repo-name   # Creates repo with pages enabled
+#   create_repo new-repo-name [-p] [-r] # Creates new repo "new-repo-name"
+#   create_repo -p new-repo-name        # Creates repo with pages enabled
+#   create_repo --private new-repo-name # Creates a private repo
 #
 function create_repo () {
   local repo_name=""
   local enable_pages=false
+  local visibility="--public"
   
-  # Parse arguments for repo name and -p flag
+  # Parse arguments for repo name and flags
   for arg in "$@"; do
-    if [[ "$arg" == "-p" ]]; then
-      enable_pages=true
-    else
-      repo_name="$arg"
-    fi
+    case "$arg" in
+      -p) enable_pages=true ;;
+      -r|--private) visibility="--private" ;;
+      *) repo_name="$arg" ;;
+    esac
   done
   
   if [ -z "$repo_name" ]; then
-    echo "Usage: create_repo <repo-name> [-p]"
+    echo "Usage: create_repo <repo-name> [-p] [-r|--private]"
     return 1
   fi
   
@@ -366,7 +369,7 @@ function create_repo () {
   # 2. Create the repo if it doesn't exist and set SSH remote
   local username=$(gh api user --jq '.login')
   if ! gh repo view "${username}/${repo_name}" >/dev/null 2>&1; then
-    gh repo create "$repo_name" --public --source=. --remote=origin --push
+    gh repo create "$repo_name" "$visibility" --source=. --remote=origin --push
     if [ $? -ne 0 ]; then
       echo "Failed to create repository"
       return 1
