@@ -13,19 +13,80 @@ local STARTUP_TIMEOUT_MS = 30000
 -- Time between Claude connecting and its input box accepting text
 local READY_DELAY_MS = 1000
 
+-- Claude in a tmux pane (claude-tmux.nvim provider)
+-- =====================================================================================================================
+-- claudecode's send_to_terminal/get_active_terminal_bufnr only see in-nvim terminals, so the tmux pane is driven here.
+
+-- The tmux pane id Claude runs in, or nil when the tmux provider isn't in use or the pane is gone
+local function tmux_claude_pane()
+  if not os.getenv("TMUX") then
+    return nil
+  end
+  local ok, provider = pcall(require, "claudecode-providers.tmux")
+  local pane = ok and provider._get_terminal_for_test() or nil
+  if not pane then
+    return nil
+  end
+  local res = vim.system({ "tmux", "display-message", "-p", "-t", pane, "#{pane_id}" }, { text = true }):wait()
+  if res.code ~= 0 or vim.trim(res.stdout) ~= pane then
+    return nil
+  end
+  return pane, provider
+end
+
+-- Paste text into the Claude pane (bracketed, so newlines don't submit early) and press Enter
+local function tmux_send(pane, text)
+  local buf = "claude-nvim-send"
+  local steps = {
+    { cmd = { "tmux", "load-buffer", "-b", buf, "-" }, stdin = text },
+    { cmd = { "tmux", "paste-buffer", "-p", "-d", "-b", buf, "-t", pane } },
+    { cmd = { "tmux", "send-keys", "-t", pane, "Enter" } },
+  }
+  for _, step in ipairs(steps) do
+    if vim.system(step.cmd, { stdin = step.stdin }):wait().code ~= 0 then
+      return false
+    end
+  end
+  return true
+end
+
+-- Whether Claude is running (in a tmux pane or a nvim terminal)
+local function claude_running()
+  return tmux_claude_pane() ~= nil or require("claudecode.terminal").get_active_terminal_bufnr() ~= nil
+end
+
+-- Send text to Claude and submit it
+local function send_text(text)
+  local pane = tmux_claude_pane()
+  if pane then
+    return tmux_send(pane, text)
+  end
+  return require("claudecode.terminal").send_to_terminal(text)
+end
+
+-- Open or reveal Claude without moving focus away from nvim
+local function ensure_claude_visible()
+  local pane, provider = tmux_claude_pane()
+  if pane and provider.is_hidden() then
+    provider.show() -- show() also focuses the Claude pane
+    vim.system({ "tmux", "select-pane", "-t", os.getenv("TMUX_PANE") }):wait()
+    return
+  end
+  require("claudecode.terminal").ensure_visible()
+end
+
 -- Type text into the Claude Code terminal and submit it, starting Claude first if needed
 local function submit_to_claude(text)
-  local terminal = require("claudecode.terminal")
-  local running = terminal.get_active_terminal_bufnr() ~= nil
+  local running = claude_running()
 
   local function submit()
-    if not terminal.send_to_terminal(vim.trim(text)) then
+    if not send_text(vim.trim(text)) then
       vim.notify("Could not send to Claude, prompt is still on the clipboard", vim.log.levels.WARN)
     end
   end
 
   -- Opens or reveals the terminal without leaving the current window
-  terminal.ensure_visible()
+  ensure_claude_visible()
 
   if running then
     submit()
@@ -163,6 +224,21 @@ end
 -- If it is visible, clear the chat and hide it; the process keeps running so reopening is instant.
 function M.open_or_clear()
   local terminal = require("claudecode.terminal")
+
+  local pane, provider = tmux_claude_pane()
+  if pane then
+    if provider.is_hidden() then
+      provider.show()
+    else
+      if not tmux_send(pane, "/clear") then
+        vim.notify("Could not clear Claude chat", vim.log.levels.WARN)
+      end
+      provider.hide()
+      vim.system({ "tmux", "select-pane", "-t", os.getenv("TMUX_PANE") }):wait()
+    end
+    return
+  end
+
   local bufnr = terminal.get_active_terminal_bufnr()
   local visible = bufnr ~= nil and api.nvim_buf_is_valid(bufnr) and fn.bufwinid(bufnr) ~= -1
 
