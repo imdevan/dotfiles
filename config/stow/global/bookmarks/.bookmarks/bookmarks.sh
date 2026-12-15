@@ -11,7 +11,7 @@ bookmark() {
 	else
 		command bookmark "$@"
 	fi
-	source "$HOME/.bookmarks/bookmarks.sh"
+	source /home/devy/.bookmarks/bookmarks.sh
 }
 # Interactive bookmark navigation function
 # Delegates to consolidated bookmark function
@@ -32,7 +32,7 @@ alias bo='cd "$HOME/Projects/clis/bookmark" && tmux rename-window "bm"'
 alias play='cd "$HOME/Projects/playground" && tmux rename-window "play"'
 
 # BM: va|$HOME/dotfiles|2026-02-25T09:19:23-08:00|2026-11-11T18:19:22-08:00|va|||$HOME/.aliases/aliases.zsh
-alias va='cd "$HOME/dotfiles" && tmux rename-window "va" && nvim "\$HOME/.aliases/aliases.zsh"' # $HOME/dotfiles
+alias va='cd "$HOME/dotfiles" && tmux rename-window "va" && nvim "$HOME/.aliases/aliases.zsh"' # $HOME/dotfiles
 
 # BM: mu|$HOME/Music|2026-02-25T14:26:23-08:00|2026-05-15T10:17:42-07:00|music|||
 alias mu='cd "$HOME/Music" && tmux rename-window "music"'
@@ -52,8 +52,8 @@ alias goc='cd "$HOME/Projects/playground/go-cli-template" && tmux rename-window 
 # BM: pypo|$HOME/Projects/pypo|2026-03-05T15:17:08-08:00|2026-03-05T15:17:21-08:00|pypo|||./
 alias pypo='cd "$HOME/Projects/pypo" && tmux rename-window "pypo" && nvim "./"'
 
-# BM: pro|$HOME/Projects|2026-03-06T09:07:30-08:00|2026-03-07T20:57:56-08:00|pro|||
-alias pro='cd "$HOME/Projects" && tmux rename-window "pro"'
+# BM: pro|/home/devy/Projects|2026-03-06T09:07:30-08:00|2026-12-15T15:32:22-08:00|pro|||
+alias pro='cd "/home/devy/Projects" && tmux rename-window "pro"'
 
 # BM: prom|$HOME/Projects/prompter/prompter-cli|2026-03-06T18:33:24-08:00|2026-03-06T18:33:24-08:00|prom|||./plan/plan.md
 alias prom='cd "$HOME/Projects/prompter/prompter-cli" && tmux rename-window "prom" && nvim "./plan/plan.md"'
@@ -110,7 +110,7 @@ alias tk='cd "$HOME/Projects/task_manager" && tmux rename-window "tm" && kw && n
 alias rndp='cd "$HOME/Projects/react-native-dropdown-picker" && tmux rename-window "rndp" && kw && nvim "plan/plan.md"'
 
 # BM: qt|$HOME/Projects/dance-partner-vibes|2026-05-01T17:32:50-07:00|2026-05-01T17:32:50-07:00|qt|||$HOME/dotfiles/config/stow/qutebrowser/.config/qutebrowser/config.py
-alias qt='cd "$HOME/Projects/dance-partner-vibes" && tmux rename-window "qt" && nvim "\$HOME/dotfiles/config/stow/qutebrowser/.config/qutebrowser/config.py"' # $HOME/Projects/dance-partner-vibes
+alias qt='cd "$HOME/Projects/dance-partner-vibes" && tmux rename-window "qt" && nvim "$HOME/dotfiles/config/stow/qutebrowser/.config/qutebrowser/config.py"' # $HOME/Projects/dance-partner-vibes
 
 # BM: hcl|$HOME/dotfiles/config/stow/omarchyos/hypr/.config/hypr|2026-05-01T18:25:22-07:00|2026-11-12T10:30:50-08:00|hcl|||looknfeel.lua
 alias hcl='cd "$HOME/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux rename-window "hcl" && nvim "looknfeel.lua"' # $HOME/dotfiles/config/stow/omarchyos/hypr/.config/hypr
@@ -142,8 +142,8 @@ alias dpmo='cd "$HOME/Projects/dance-partner-vibes/app/expo/assets/images/mocks"
 # BM: recap|$HOME/Projects/recap|2026-05-18T15:01:07-07:00|2026-05-18T15:01:20-07:00|recap|||
 alias recap='cd "$HOME/Projects/recap" && tmux rename-window "recap"'
 
-# BM: re|$HOME/Projects/recap/recap-app|2026-05-24T10:55:06-07:00|2026-06-16T10:34:15-07:00|re||cw|./plan/tasks.md
-alias re='cd "$HOME/Projects/recap/recap-app" && tmux rename-window "re" && cw && nvim "./plan/tasks.md"'
+# BM: re|/home/devy/Projects/rn/recap/recap|2026-05-24T10:55:06-07:00|2026-12-15T15:33:03-08:00|re|||
+alias re='cd "/home/devy/Projects/rn/recap/recap" && tmux rename-window "re"'
 
 # BM: reb|$HOME/Projects/recap/recap-app/app/backend|2026-05-24T14:52:18-07:00|2026-05-24T14:52:18-07:00||||
 alias reb='cd "$HOME/Projects/recap/recap-app/app/backend"'
@@ -284,7 +284,7 @@ alias ph='cd "$HOME/Projects/clis/project-hub" && tmux rename-window "ph"'
 alias pom='cd "$HOME/Projects/clis/pomquest" && tmux rename-window "pom"'
 
 # BM: twoo|$HOME/Documents/Obsidian Vault|2026-08-02T15:35:01-07:00|2026-08-02T15:35:01-07:00|twoo|||$HOME/.config/tmuxinator/tw.yml
-alias twoo='cd "$HOME/Documents/Obsidian Vault" && tmux rename-window "twoo" && nvim "\$HOME/.config/tmuxinator/tw.yml"' # $HOME/Documents/Obsidian Vault
+alias twoo='cd "$HOME/Documents/Obsidian Vault" && tmux rename-window "twoo" && nvim "$HOME/.config/tmuxinator/tw.yml"' # $HOME/Documents/Obsidian Vault
 
 # BM: vtm|$HOME/.config/tmuxinator|2026-08-02T15:36:05-07:00|2026-08-02T15:36:05-07:00|tmuxi|||./
 alias vtm='cd "$HOME/.config/tmuxinator" && tmux rename-window "tmuxi" && nvim "./"'
@@ -344,7 +344,7 @@ alias wi='cd "$HOME/Projects/clis/witch" && tmux rename-window "witch"'
 alias wit='cd "$HOME/Projects/clis/witch" && tmux rename-window "witch"'
 
 # BM: vb|$HOME/.bookmarks/|2026-11-11T18:02:23-08:00|2026-11-11T18:03:26-08:00|vb|||$HOME/.bookmarks/bookmarks.sh
-alias vb='cd "$HOME/.bookmarks/" && tmux rename-window "vb" && nvim "\$HOME/.bookmarks/bookmarks.sh"' # vim bookmarks
+alias vb='cd "$HOME/.bookmarks/" && tmux rename-window "vb" && nvim "$HOME/.bookmarks/bookmarks.sh"' # vim bookmarks
 
 # BM: boo|$HOME/Projects/clis/bookmark|2026-11-11T18:04:18-08:00|2026-11-11T18:04:18-08:00|boo|||
 alias boo='cd "$HOME/Projects/clis/bookmark" && tmux rename-window "boo"'
@@ -355,8 +355,8 @@ alias fancy='cd "$HOME/Projects/clis/bookmark" && tmux rename-window "fancy" && 
 # BM: boos|$HOME/dotfiles/config/stow/global/bookmarks/.bookmarks|2026-11-11T21:14:25-08:00|2026-11-11T21:14:25-08:00|bookdir|||
 alias boos='cd "$HOME/dotfiles/config/stow/global/bookmarks/.bookmarks" && tmux rename-window "bookdir"' # bookmarks dir
 
-# BM: dots|$HOME/dotfiles|2026-11-12T12:42:08-08:00|2026-11-12T12:42:08-08:00|dots|||
-alias dots='cd "$HOME/dotfiles" && tmux rename-window "dots"'
+# BM: dots|/home/devy/dotfiles|2026-11-12T12:42:08-08:00|2026-12-15T15:35:31-08:00|dots|||
+alias dots='cd "/home/devy/dotfiles" && tmux rename-window "dots"'
 
 # BM: rec|$HOME/Projects/recap/recap-app|2026-11-17T16:03:00-08:00|2026-11-17T16:03:00-08:00|rec|||
 alias rec='cd "$HOME/Projects/recap/recap-app" && tmux rename-window "rec"'
@@ -414,4 +414,7 @@ alias playh='cd "/home/devy/Projects/chrome_ext/playlist_hero" && tmux rename-wi
 
 # BM: mg|/home/devy/Projects/rn/mini-git|2026-12-15T10:48:29-08:00|2026-12-15T10:48:29-08:00|mg|||
 alias mg='cd "/home/devy/Projects/rn/mini-git" && tmux rename-window "mg"'
+
+# BM: open|/home/devy/dotfiles|2026-12-15T15:35:34-08:00|2026-12-15T15:35:34-08:00||||
+alias open='cd "/home/devy/dotfiles"'
 
