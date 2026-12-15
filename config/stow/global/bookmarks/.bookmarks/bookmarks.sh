@@ -412,3 +412,6 @@ alias styld='cd "/home/devy/Projects/stylus-dev" && tmux rename-window "styld"'
 # BM: playh|/home/devy/Projects/chrome_ext/playlist_hero|2026-12-14T17:31:23-08:00|2026-12-14T17:31:29-08:00|playh|||
 alias playh='cd "/home/devy/Projects/chrome_ext/playlist_hero" && tmux rename-window "playh"'
 
+# BM: mg|/home/devy/Projects/rn/mini-git|2026-12-15T10:48:29-08:00|2026-12-15T10:48:29-08:00|mg|||
+alias mg='cd "/home/devy/Projects/rn/mini-git" && tmux rename-window "mg"'
+
