@@ -54,3 +54,4 @@ source $func_path/gcal.sh
 source $func_path/tdpv.sh
 source $func_path/yx.sh
 source $func_path/webify.sh
+source $func_path/claude.sh
