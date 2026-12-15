@@ -322,8 +322,8 @@ alias func='cd "/home/devy/Projects/clis/func" && tmux rename-window "func"'
 # BM: sto|/home/devy/dotfiles/config/stow|2026-10-30T14:56:28-07:00|2026-11-25T11:47:17-08:00|sto|||
 alias sto='cd "/home/devy/dotfiles/config/stow" && tmux rename-window "sto"'
 
-# BM: vq|/home/devy/dotfiles/config/stow/global/qutebrowser|2026-11-02T16:45:34-08:00|2026-11-02T16:45:34-08:00|vq|||.config/qutebrowser/config.py
-alias vq='cd "/home/devy/dotfiles/config/stow/global/qutebrowser" && tmux rename-window "vq" && nvim ".config/qutebrowser/config.py"' # /home/devy/dotfiles/config/stow/global/qutebrowser
+# BM: vq|/home/devy/dotfiles|2026-11-02T16:45:34-08:00|2026-12-14T21:47:06-08:00|vq|||config/stow/global/qutebrowser/.config/qutebrowser/config.py
+alias vq='cd "/home/devy/dotfiles" && tmux rename-window "vq" && nvim "config/stow/global/qutebrowser/.config/qutebrowser/config.py"' # /home/devy/dotfiles
 
 # BM: vmpv|/home/devy/dotfiles/config/stow/global/mpv/.config/mpv|2026-11-03T13:30:03-08:00|2026-11-03T13:30:19-08:00|vmpv|||mpv.conf
 alias vmpv='cd "/home/devy/dotfiles/config/stow/global/mpv/.config/mpv" && tmux rename-window "vmpv" && nvim "mpv.conf"' # /home/devy/dotfiles/config/stow/global/mpv/.config/mpv
