@@ -12,7 +12,13 @@ pane="$TMUX_PANE"
 [[ -n "$pane" ]] || exit 0
 win=$(tmux display-message -p -t "$pane" '#{window_id}' 2>/dev/null) || exit 0
 
-FRAMES=($'\uee06' $'\uee07' $'\uee08' $'\uee09' $'\uee0a' $'\uee0b') # nerd font spinner 
+# nerd font spinner (U+EE06-U+EE0B), listed per OS
+if [[ "$(uname -s)" == Darwin ]]; then
+  # literal glyphs: macOS bash 3.2 has no $'\uXXXX' support
+  FRAMES=('' '' '' '' '' '')
+else
+  FRAMES=($'\uee06' $'\uee07' $'\uee08' $'\uee09' $'\uee0a' $'\uee0b')
+fi
 INTERVAL=0.15
 pidfile="${XDG_RUNTIME_DIR:-/tmp}/claude-spinner-${win#@}.pid"
 
