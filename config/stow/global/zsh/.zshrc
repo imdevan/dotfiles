@@ -27,7 +27,7 @@ defer_plugins() { zinit wait lucid light-mode for "$@" }
 # Turbo (deferred) plugins
 # fzf-tab needs compinit before it loads and must load before widget-wrapping plugins
 defer_plugins \
-  atinit"zicompinit; zicdreplay" Aloxaf/fzf-tab \
+  nocd atinit"zicompinit; zicdreplay" Aloxaf/fzf-tab \
   zsh-users/zsh-autosuggestions \
   zsh-users/zsh-history-substring-search \
   zsh-users/zsh-syntax-highlighting # must be last: wraps widgets defined before it
