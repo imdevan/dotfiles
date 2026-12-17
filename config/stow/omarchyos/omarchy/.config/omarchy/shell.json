@@ -41,7 +41,14 @@
         },
         {
           "id": "omarchy.indicators",
-          "alwaysShow": true
+          "alwaysShow": true,
+          "items": [
+            "ScreenRecording",
+            "Reminder",
+            "NightLight",
+            "Dnd",
+            "StayAwake"
+          ]
         },
         {
           "id": "omarchy.tray"
@@ -59,7 +66,14 @@
           "pinned": "Sceptre C27, eDP-1"
         },
         {
+          "id": "io.github.aashbury.voxhud"
+        },
+        {
+          "id": "devy.aether-login"
+        },
+        {
           "id": "dev.tayters.tokengauge",
+          "colors": false,
           "icons": {
             "claudeCode": "🧙‍♂️",
             "antigravity": "🙈"
@@ -84,8 +98,19 @@
     "id": "glassy.bar"
   },
   "idle": {
-    "lock": 30,
-    "screensaver": 30
+    "lock": 1200,
+    "screensaver": 1200
   },
-  "version": 1
+  "version": 1,
+  "plugins": [
+    {
+      "id": "devy.aether-lock"
+    }
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
+  "cloneSourceRestores": [
+    "devy.aether-lock"
+  ]
 }
