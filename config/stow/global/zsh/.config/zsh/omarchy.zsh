@@ -24,7 +24,7 @@ setopt NO_HASH_DIRS
 # Functions
 # ================================================================================
 # Open files with xdg-open
-open() {
+function open() {
   xdg-open "$@" >/dev/null 2>&1 &
 }
 
