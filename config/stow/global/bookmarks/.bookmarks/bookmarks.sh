@@ -121,8 +121,8 @@ alias hcw='cd "$HOME/dotfiles/config/stow/omarchyos/hypr/.config/hypr" && tmux r
 # BM: vnu|$HOME/dotfiles|2026-05-01T19:33:59-07:00|2026-05-01T19:33:59-07:00|vnu|||config/stow/nu/.config/nushell/aliases.nu
 alias vnu='cd "$HOME/dotfiles" && tmux rename-window "vnu" && nvim "config/stow/nu/.config/nushell/aliases.nu"' # $HOME/dotfiles
 
-# BM: vk|$HOME/dotfiles/config/stow/kitty/.config/kitty|2026-05-05T22:09:35-07:00|2026-10-22T10:24:03-07:00|vk|||kitty.conf
-alias vk='cd "$HOME/dotfiles/config/stow/kitty/.config/kitty" && tmux rename-window "vk" && nvim "kitty.conf"'
+# BM: vk|/home/devy/dotfiles/config/stow/global/kitty/.config/kitty|2026-05-05T22:09:35-07:00|2026-12-15T20:46:21-08:00|vk|||kitty.conf
+alias vk='cd "/home/devy/dotfiles/config/stow/global/kitty/.config/kitty" && tmux rename-window "vk" && nvim "kitty.conf"' # /home/devy/dotfiles/config/stow/global/kitty/.config/kitty
 
 # BM: blog|$HOME/Projects/dance-partner-vibes/app/backend|2026-05-11T11:52:10-07:00|2026-05-11T11:52:10-07:00||docker logs backend-backend-1 OC||
 alias blog='cd "$HOME/Projects/dance-partner-vibes/app/backend" && docker logs backend-backend-1 OC'
@@ -415,5 +415,9 @@ alias playh='cd "$HOME/Projects/chrome_ext/playlist_hero" && tmux rename-window 
 # BM: mg|$HOME/Projects/rn/mini-git|2026-12-15T10:48:29-08:00|2026-12-15T10:48:29-08:00|mg|||
 alias mg='cd "$HOME/Projects/rn/mini-git" && tmux rename-window "mg"'
 
-# BM: open|$HOME/dotfiles|2026-12-15T15:35:34-08:00|2026-12-15T15:35:34-08:00||||
-alias open='cd "$HOME/dotfiles"'
+# BM: esched|/home/devy/Projects/web/embed-sched|2026-12-17T08:59:23-08:00|2026-12-17T08:59:23-08:00|esched|||
+alias esched='cd "/home/devy/Projects/web/embed-sched" && tmux rename-window "esched"'
+
+# BM: gts|/home/devy/Projects/mods/grail-the-spire|2026-12-17T08:59:42-08:00|2026-12-17T08:59:42-08:00|gts|||
+alias gts='cd "/home/devy/Projects/mods/grail-the-spire" && tmux rename-window "gts"'
+
