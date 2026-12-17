@@ -12,7 +12,7 @@ aliases() {
 	else
 		command aliases "$@"
 	fi
-	source /Users/devy/.aliases/aliases.zsh
+	source /home/devy/.aliases/aliases.zsh
 }
 
 # Interactive alias navigation function
@@ -342,7 +342,7 @@ alias jbh="jb && ph"
 alias pci="pc init -f"
 alias pa="p add"
 alias jbw="jb && jw"
-alias jp="jb && p"
+alias jp="jb && ./bin/pomquest"
 alias jph="jp history"
 alias jba="jb && p add"
 alias skills="cd ~/.opencode/skills"
@@ -456,3 +456,4 @@ alias r2="re2 && lg"
 alias brg="bun run generate:seed"
 alias bio="bun ios:device"
 alias bipi="bun ios:prod:install"
+alias jd="just dev"
