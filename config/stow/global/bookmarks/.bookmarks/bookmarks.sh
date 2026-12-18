@@ -421,3 +421,9 @@ alias esched='cd "/home/devy/Projects/web/embed-sched" && tmux rename-window "es
 # BM: gts|/home/devy/Projects/mods/grail-the-spire|2026-12-17T08:59:42-08:00|2026-12-17T08:59:42-08:00|gts|||
 alias gts='cd "/home/devy/Projects/mods/grail-the-spire" && tmux rename-window "gts"'
 
+# BM: r2|/home/devy/Projects/rn/recap/recap2|2026-12-17T13:25:15-08:00|2026-12-17T13:25:15-08:00|r2|||
+alias r2='cd "/home/devy/Projects/rn/recap/recap2" && tmux rename-window "r2"'
+
+# BM: rn|/home/devy/Projects/rn|2026-12-17T19:16:03-08:00|2026-12-17T19:16:03-08:00|rn|||
+alias rn='cd "/home/devy/Projects/rn" && tmux rename-window "rn"'
+
