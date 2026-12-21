@@ -7,7 +7,7 @@
 
 source "$HOME/.functions/shared/colors.sh"
 
-function scripts() {
+function scripts_old() {
     if [ -f "package.json" ]; then
         echo "\nScripts:"
         echo "----------------------------------------"
@@ -51,4 +51,4 @@ function scripts() {
     fi
 }
 
-scripts "$@"
+scripts_old "$@"
