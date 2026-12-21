@@ -52,15 +52,5 @@ else
   else icon="󰂃"
   fi
 
-  if [ "$capacity" -le 10 ]; then
-    # Flash inverting color warning on 10% or less battery while not charging
-    sec=$(date +%s)
-    if [ $((sec % 2)) -eq 1 ]; then
-      printf "#[fg=color0,bg=color1]#[bg=color0,fg=color1]%s #[fg=color0,bg=color1] %s%%#[default] " "$icon" "$capacity"
-    else
-      printf "#[fg=color1,bg=color0]#[bg=color1,fg=color0]%s #[fg=color1,bg=color0] %s%%#[default] " "$icon" "$capacity"
-    fi
-  else
-    printf "#[fg=%s,bg=color0]#[bg=%s,fg=color0]%s #[fg=%s,bg=color0] %s%%#[default] " "$color" "$color" "$icon" "$color" "$capacity"
-  fi
+  printf "#[fg=%s,bg=color0]#[bg=%s,fg=color0]%s #[fg=%s,bg=color0] %s%%#[default] " "$color" "$color" "$icon" "$color" "$capacity"
 fi
