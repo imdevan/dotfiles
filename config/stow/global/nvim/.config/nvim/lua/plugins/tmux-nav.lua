@@ -32,5 +32,20 @@ return {
       tmux.execute({ "select-pane", "-t", os.getenv("TMUX_PANE"), "-" .. dirs[direction] })
       vim.o.laststatus = vim.o.laststatus
     end
+
+    -- Swap keeps focus in place (L|R* -> R|L*): the neighbour moves in, the cursor doesn't follow.
+    -- Matches the Ctrl+Alt+Shift+hjkl swap binds in tmux.conf.
+    local swap_dirs = { h = "left", j = "down", k = "up", l = "right" }
+    tmux.swap = function(direction)
+      tmux.execute({ "swap-pane", "-d", "-t", os.getenv("TMUX_PANE"), "-s", "{" .. swap_dirs[direction] .. "-of}" })
+    end
+    local nvim = require("tmux.wrapper.nvim")
+    nvim.swap = function(direction, count)
+      local cur_win = vim.api.nvim_get_current_win()
+      local target_win = vim.fn.win_getid(vim.fn.winnr(count .. direction))
+      local cur_buf = vim.api.nvim_win_get_buf(cur_win)
+      vim.api.nvim_win_set_buf(cur_win, vim.api.nvim_win_get_buf(target_win))
+      vim.api.nvim_win_set_buf(target_win, cur_buf)
+    end
   end,
 }

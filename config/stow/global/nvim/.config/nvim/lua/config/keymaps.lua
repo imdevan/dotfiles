@@ -386,6 +386,7 @@ multi_set("n,t", "<C-M-a>", ai_utils.open_or_clear, { desc = "Open Claude, and c
 
 -- Copy file path and line number(s)
 -- ========================================================================================================================
+set("n", "<leader>fp", file_utils.copy_file_path, { desc = "Copy relative file path and line number" })
 set("n", "<leader>fP", file_utils.copy_full_file_path, { desc = "Copy full file path and line number" })
 multi_set("v", "<leader>fp", file_utils.copy_file_path_range, { desc = "Copy file path and line range" })
 
