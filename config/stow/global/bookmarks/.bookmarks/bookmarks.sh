@@ -73,8 +73,8 @@ alias notes='cd "$HOME/Projects/dotfiles-for-web-devs-presentation/notes"'
 # BM: dno|$HOME/Projects/dotfiles-for-web-devs-presentation/notes|2026-03-11T01:43:37-07:00|2026-03-11T01:43:49-07:00|dno|||
 alias dno='cd "$HOME/Projects/dotfiles-for-web-devs-presentation/notes" && tmux rename-window "dno"'
 
-# BM: vnk|$HOME/dotfiles/config/stow/nvim/.config/nvim|2026-03-13T14:34:20-07:00|2026-06-26T11:31:52-07:00|vn|||./lua/config/keymaps.lua
-alias vnk='cd "$HOME/dotfiles/config/stow/nvim/.config/nvim" && tmux rename-window "vn" && nvim "./lua/config/keymaps.lua"'
+# BM: vnk|/home/devy/dotfiles|2026-03-13T14:34:20-07:00|2026-12-19T18:38:10-08:00|vnk|||config/stow/global/nvim/.config/nvim/lua/config/keymaps.lua
+alias vnk='cd "/home/devy/dotfiles" && tmux rename-window "vnk" && nvim "config/stow/global/nvim/.config/nvim/lua/config/keymaps.lua"' # /home/devy/dotfiles
 
 # BM: book|$HOME/Projects/playground/bookmark|2026-03-17T13:52:06-07:00|2026-03-17T13:52:06-07:00|book|||plan/plan.md
 alias book='cd "$HOME/Projects/playground/bookmark" && tmux rename-window "book" && nvim "plan/plan.md"' # bookmark project
@@ -426,4 +426,16 @@ alias r2='cd "/home/devy/Projects/rn/recap/recap2" && tmux rename-window "r2"'
 
 # BM: rn|/home/devy/Projects/rn|2026-12-17T19:16:03-08:00|2026-12-17T19:16:03-08:00|rn|||
 alias rn='cd "/home/devy/Projects/rn" && tmux rename-window "rn"'
+
+# BM: build|/home/devy/Projects/userstyles/stylus|2026-12-19T11:32:33-08:00|2026-12-19T11:32:33-08:00||||
+alias build='cd "/home/devy/Projects/userstyles/stylus"'
+
+# BM: sci|/home/devy/Projects/clis/scripts|2026-12-19T12:00:46-08:00|2026-12-20T15:35:22-08:00|sci|||
+alias sci='cd "/home/devy/Projects/clis/scripts" && tmux rename-window "sci"'
+
+# BM: gclid|/home/devy/Projects/clis/go-cli-docs|2026-12-19T13:23:43-08:00|2026-12-19T13:23:43-08:00|gclid|||
+alias gclid='cd "/home/devy/Projects/clis/go-cli-docs" && tmux rename-window "gclid"'
+
+# BM: gor|/home/devy/Projects/clis/go-repl|2026-12-19T23:48:35-08:00|2026-12-19T23:48:35-08:00|gor|||
+alias gor='cd "/home/devy/Projects/clis/go-repl" && tmux rename-window "gor"'
 
