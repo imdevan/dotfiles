@@ -68,6 +68,13 @@ for group in "${stow_groups[@]}"; do
 done
 
 
+# link system files that live in stow packages but belong outside $HOME
+# ========================================================================================================================
+if [[ $IS_ARCH == true ]]; then
+  sudo ln -sfn ~/.config/hypr/hid_apple.conf /etc/modprobe.d/hid_apple.conf
+fi
+
+
 # install omarchy shell plugins
 # ========================================================================================================================
 # runs after stow so ~/.config/omarchy/plugins points into dotfiles; already-installed plugins are skipped
