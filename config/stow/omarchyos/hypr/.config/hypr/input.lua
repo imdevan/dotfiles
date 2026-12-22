@@ -8,6 +8,7 @@ hl.config({
     kb_layout = "us",
 
     -- Swap keys
+    -- Apple Magic Keyboard fn/ctrl and opt/cmd swaps live in ./hid_apple.conf (kernel driver options)
     -- kb_options = "ctrl:swap_lctl_lshift,caps:swapescape,altwin:swap_alt_win", -- ,grp:alts_toggle
     kb_options = "caps:swapescape",
     -- kb_options = "compose:caps,caps:swapescape,altwin:swap_alt_win", -- ,grp:alts_toggle
