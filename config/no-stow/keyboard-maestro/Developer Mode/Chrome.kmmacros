@@ -7,6 +7,8 @@
 		<string>Normal</string>
 		<key>CreationDate</key>
 		<real>707038746.79924703</real>
+		<key>IsActive</key>
+		<false/>
 		<key>Macros</key>
 		<array>
 			<dict>
@@ -14,7 +16,7 @@
 				<array>
 					<dict>
 						<key>ActionUID</key>
-						<integer>80021</integer>
+						<integer>71135</integer>
 						<key>AllWindows</key>
 						<true/>
 						<key>AlreadyActivatedActionType</key>
@@ -22,12 +24,14 @@
 						<key>Application</key>
 						<dict>
 							<key>BundleIdentifier</key>
-							<string>company.thebrowser.Browser</string>
+							<string>com.google.Chrome</string>
 							<key>Name</key>
-							<string>Arc</string>
+							<string>Google Chrome</string>
 							<key>NewFile</key>
-							<string>/Applications/Arc.app</string>
+							<string>/Applications/Google Chrome.app</string>
 						</dict>
+						<key>IsDisclosed</key>
+						<false/>
 						<key>MacroActionType</key>
 						<string>ActivateApplication</string>
 						<key>ReopenWindows</key>
@@ -39,7 +43,7 @@
 				<key>CreationDate</key>
 				<real>771646999.20454299</real>
 				<key>ModificationDate</key>
-				<real>785234479.31196296</real>
+				<real>785234452.40708995</real>
 				<key>Name</key>
 				<string>Chrome</string>
 				<key>Triggers</key>
@@ -52,11 +56,11 @@
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
-						<integer>2048</integer>
+						<integer>0</integer>
 					</dict>
 				</array>
 				<key>UID</key>
-				<string>8AAB5B8D-4E9D-4A11-82E6-407D460F2ED1</string>
+				<string>DF231C61-5738-4445-BFCD-F6DEE0B8A375</string>
 			</dict>
 		</array>
 		<key>Name</key>

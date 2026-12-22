@@ -14,7 +14,7 @@
 				<array>
 					<dict>
 						<key>ActionUID</key>
-						<integer>64190</integer>
+						<integer>87751</integer>
 						<key>AllWindows</key>
 						<true/>
 						<key>AlreadyActivatedActionType</key>
@@ -22,11 +22,11 @@
 						<key>Application</key>
 						<dict>
 							<key>BundleIdentifier</key>
-							<string>com.todesktop.230313mzl4w4u92</string>
+							<string>com.stairways.keyboardmaestro.editor</string>
 							<key>Name</key>
-							<string>Cursor</string>
+							<string>Keyboard Maestro</string>
 							<key>NewFile</key>
-							<string>/Applications/Cursor.app</string>
+							<string>/Applications/Keyboard Maestro.app</string>
 						</dict>
 						<key>MacroActionType</key>
 						<string>ActivateApplication</string>
@@ -39,7 +39,7 @@
 				<key>CreationDate</key>
 				<real>771647048.46856701</real>
 				<key>ModificationDate</key>
-				<real>773982032.18306196</real>
+				<real>819653765.71033394</real>
 				<key>Name</key>
 				<string>Cursor</string>
 				<key>Triggers</key>
@@ -48,17 +48,7 @@
 						<key>FireType</key>
 						<string>Pressed</string>
 						<key>KeyCode</key>
-						<integer>32</integer>
-						<key>MacroTriggerType</key>
-						<string>HotKey</string>
-						<key>Modifiers</key>
-						<integer>4352</integer>
-					</dict>
-					<dict>
-						<key>FireType</key>
-						<string>Pressed</string>
-						<key>KeyCode</key>
-						<integer>98</integer>
+						<integer>99</integer>
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
@@ -66,7 +56,7 @@
 					</dict>
 				</array>
 				<key>UID</key>
-				<string>C03DB70B-5AFE-4B9A-9DA1-26104B2FFC29</string>
+				<string>0724D28B-FEBE-4F08-9C68-172223AE151A</string>
 			</dict>
 		</array>
 		<key>Name</key>

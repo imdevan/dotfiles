@@ -50,6 +50,18 @@
 					</dict>
 					<dict>
 						<key>ActionUID</key>
+						<integer>85093</integer>
+						<key>DisplayToggle</key>
+						<true/>
+						<key>MacroActionType</key>
+						<string>MacroGroupToggle</string>
+						<key>MacroGroupUID</key>
+						<string>0A1CD892-0B6A-49CE-B72B-8CF432582CC5</string>
+						<key>ToggleMode</key>
+						<string>Deactivate</string>
+					</dict>
+					<dict>
+						<key>ActionUID</key>
 						<integer>71553</integer>
 						<key>DisplayToggle</key>
 						<true/>
@@ -64,7 +76,7 @@
 				<key>CreationDate</key>
 				<real>773613067.43607199</real>
 				<key>ModificationDate</key>
-				<real>781663113.37156403</real>
+				<real>788494121.42547202</real>
 				<key>Name</key>
 				<string>Magic Mode Toggle</string>
 				<key>Triggers</key>

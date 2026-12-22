@@ -51,7 +51,7 @@
 								</dict>
 							</array>
 							<key>ConditionListMatch</key>
-							<string>All</string>
+							<string>Any</string>
 						</dict>
 						<key>ElseActions</key>
 						<array>
@@ -82,8 +82,10 @@
 				</array>
 				<key>CreationDate</key>
 				<real>717193963.12044096</real>
+				<key>IsActive</key>
+				<false/>
 				<key>ModificationDate</key>
-				<real>785290602.85774899</real>
+				<real>785293135.20860398</real>
 				<key>Name</key>
 				<string>[ 3, 1 ]</string>
 				<key>Triggers</key>

@@ -7,6 +7,8 @@
 		<string>Normal</string>
 		<key>CreationDate</key>
 		<real>707038746.79924703</real>
+		<key>IsActive</key>
+		<false/>
 		<key>Macros</key>
 		<array>
 			<dict>
@@ -14,7 +16,7 @@
 				<array>
 					<dict>
 						<key>ActionUID</key>
-						<integer>71143</integer>
+						<integer>80021</integer>
 						<key>AllWindows</key>
 						<true/>
 						<key>AlreadyActivatedActionType</key>
@@ -22,14 +24,12 @@
 						<key>Application</key>
 						<dict>
 							<key>BundleIdentifier</key>
-							<string>com.reactotron.app</string>
+							<string>company.thebrowser.Browser</string>
 							<key>Name</key>
-							<string>Reactotron</string>
+							<string>Arc</string>
 							<key>NewFile</key>
-							<string>/Applications/Reactotron.app</string>
+							<string>/Applications/Arc.app</string>
 						</dict>
-						<key>IsDisclosed</key>
-						<false/>
 						<key>MacroActionType</key>
 						<string>ActivateApplication</string>
 						<key>ReopenWindows</key>
@@ -41,7 +41,7 @@
 				<key>CreationDate</key>
 				<real>771646999.20454299</real>
 				<key>ModificationDate</key>
-				<real>775767436.13041997</real>
+				<real>785234479.31196296</real>
 				<key>Name</key>
 				<string>Chrome</string>
 				<key>Triggers</key>
@@ -50,15 +50,15 @@
 						<key>FireType</key>
 						<string>Pressed</string>
 						<key>KeyCode</key>
-						<integer>96</integer>
+						<integer>120</integer>
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
-						<integer>0</integer>
+						<integer>2048</integer>
 					</dict>
 				</array>
 				<key>UID</key>
-				<string>D7B82F77-EDCE-433C-884E-FF5EE1678EF0</string>
+				<string>8AAB5B8D-4E9D-4A11-82E6-407D460F2ED1</string>
 			</dict>
 		</array>
 		<key>Name</key>

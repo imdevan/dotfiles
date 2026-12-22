@@ -14,7 +14,7 @@
 				<array>
 					<dict>
 						<key>ActionUID</key>
-						<integer>67911</integer>
+						<integer>65315</integer>
 						<key>AllWindows</key>
 						<true/>
 						<key>AlreadyActivatedActionType</key>
@@ -22,11 +22,11 @@
 						<key>Application</key>
 						<dict>
 							<key>BundleIdentifier</key>
-							<string>company.thebrowser.Browser</string>
+							<string>com.apple.finder</string>
 							<key>Name</key>
-							<string>Arc</string>
+							<string>Finder</string>
 							<key>NewFile</key>
-							<string>/Applications/Arc.app</string>
+							<string>/System/Library/CoreServices/Finder.app</string>
 						</dict>
 						<key>MacroActionType</key>
 						<string>ActivateApplication</string>
@@ -37,16 +37,16 @@
 					</dict>
 				</array>
 				<key>CreationDate</key>
-				<real>773982078.44223106</real>
+				<real>773475134.82549202</real>
 				<key>ModificationDate</key>
-				<real>773982130.05575502</real>
+				<real>776967811.42628801</real>
 				<key>Triggers</key>
 				<array>
 					<dict>
 						<key>FireType</key>
 						<string>Pressed</string>
 						<key>KeyCode</key>
-						<integer>0</integer>
+						<integer>3</integer>
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
@@ -56,7 +56,7 @@
 						<key>FireType</key>
 						<string>Pressed</string>
 						<key>KeyCode</key>
-						<integer>109</integer>
+						<integer>97</integer>
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
@@ -64,7 +64,7 @@
 					</dict>
 				</array>
 				<key>UID</key>
-				<string>B7EECDF6-1ADD-4F74-B3D4-64EE05BA1793</string>
+				<string>0C920CA2-51E4-455C-9C7B-0F10690A7645</string>
 			</dict>
 		</array>
 		<key>Name</key>

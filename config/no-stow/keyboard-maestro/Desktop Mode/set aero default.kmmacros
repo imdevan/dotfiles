@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Activate</key>
+		<string>Normal</string>
+		<key>CreationDate</key>
+		<real>707038746.79924703</real>
+		<key>Macros</key>
+		<array>
+			<dict>
+				<key>Actions</key>
+				<array>
+					<dict>
+						<key>ActionUID</key>
+						<integer>85071</integer>
+						<key>DisplayKind</key>
+						<string>Window</string>
+						<key>HonourFailureSettings</key>
+						<true/>
+						<key>IncludeStdErr</key>
+						<false/>
+						<key>MacroActionType</key>
+						<string>ExecuteShellScript</string>
+						<key>Path</key>
+						<string>~/dotfiles/config/stow/aerospace/set_default.sh</string>
+						<key>Source</key>
+						<string>Nothing</string>
+						<key>Text</key>
+						<string>aero_config</string>
+						<key>TimeOutAbortsMacro</key>
+						<true/>
+						<key>TrimResults</key>
+						<true/>
+						<key>TrimResultsNew</key>
+						<true/>
+						<key>UseText</key>
+						<false/>
+					</dict>
+				</array>
+				<key>CreationDate</key>
+				<real>785306092.70149195</real>
+				<key>ModificationDate</key>
+				<real>785306652.84592104</real>
+				<key>Name</key>
+				<string>set aero default</string>
+				<key>Triggers</key>
+				<array>
+					<dict>
+						<key>FireType</key>
+						<string>Pressed</string>
+						<key>KeyCode</key>
+						<integer>109</integer>
+						<key>MacroTriggerType</key>
+						<string>HotKey</string>
+						<key>Modifiers</key>
+						<integer>2048</integer>
+					</dict>
+				</array>
+				<key>UID</key>
+				<string>B0363C45-6E8F-4A89-9001-D61708F8CF17</string>
+			</dict>
+		</array>
+		<key>Name</key>
+		<string>Desktop Mode</string>
+		<key>ToggleMacroUID</key>
+		<string>D413DE7A-103F-4B67-B627-69E326D1E3E0</string>
+		<key>UID</key>
+		<string>0A1CD892-0B6A-49CE-B72B-8CF432582CC5</string>
+	</dict>
+</array>
+</plist>

@@ -38,8 +38,10 @@
 				</array>
 				<key>CreationDate</key>
 				<real>772313701.48972797</real>
+				<key>IsActive</key>
+				<false/>
 				<key>ModificationDate</key>
-				<real>773982047.68621504</real>
+				<real>787649864.23897004</real>
 				<key>Name</key>
 				<string>Keyboard Maestro</string>
 				<key>Triggers</key>
@@ -62,7 +64,7 @@
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
-						<integer>0</integer>
+						<integer>2048</integer>
 					</dict>
 				</array>
 				<key>UID</key>

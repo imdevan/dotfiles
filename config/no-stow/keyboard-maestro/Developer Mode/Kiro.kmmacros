@@ -7,6 +7,8 @@
 		<string>Normal</string>
 		<key>CreationDate</key>
 		<real>707038746.79924703</real>
+		<key>IsActive</key>
+		<false/>
 		<key>Macros</key>
 		<array>
 			<dict>
@@ -25,8 +27,6 @@
 							<string>dev.kiro.desktop</string>
 							<key>Name</key>
 							<string>Kiro</string>
-							<key>NewFile</key>
-							<string>/Applications/Kiro.app</string>
 						</dict>
 						<key>MacroActionType</key>
 						<string>ActivateApplication</string>

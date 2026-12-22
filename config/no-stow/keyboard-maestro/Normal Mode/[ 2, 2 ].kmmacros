@@ -13,74 +13,24 @@
 				<key>Actions</key>
 				<array>
 					<dict>
+						<key>Action</key>
+						<string>ByTyping</string>
 						<key>ActionUID</key>
-						<integer>80663</integer>
-						<key>KeyCode</key>
-						<integer>47</integer>
+						<integer>84606</integer>
 						<key>MacroActionType</key>
-						<string>SimulateKeystroke</string>
-						<key>Modifiers</key>
-						<integer>0</integer>
-						<key>ReleaseAll</key>
-						<false/>
+						<string>InsertText</string>
 						<key>TargetApplication</key>
 						<dict/>
 						<key>TargetingType</key>
 						<string>Front</string>
-					</dict>
-					<dict>
-						<key>ActionUID</key>
-						<integer>80664</integer>
-						<key>KeyCode</key>
-						<integer>124</integer>
-						<key>MacroActionType</key>
-						<string>SimulateKeystroke</string>
-						<key>Modifiers</key>
-						<integer>197120</integer>
-						<key>ReleaseAll</key>
-						<false/>
-						<key>TargetApplication</key>
-						<dict/>
-						<key>TargetingType</key>
-						<string>Front</string>
-					</dict>
-					<dict>
-						<key>ActionUID</key>
-						<integer>80665</integer>
-						<key>KeyCode</key>
-						<integer>51</integer>
-						<key>MacroActionType</key>
-						<string>SimulateKeystroke</string>
-						<key>Modifiers</key>
-						<integer>0</integer>
-						<key>ReleaseAll</key>
-						<false/>
-						<key>TargetApplication</key>
-						<dict/>
-						<key>TargetingType</key>
-						<string>Front</string>
-					</dict>
-					<dict>
-						<key>ActionUID</key>
-						<integer>80666</integer>
-						<key>KeyCode</key>
-						<integer>124</integer>
-						<key>MacroActionType</key>
-						<string>SimulateKeystroke</string>
-						<key>Modifiers</key>
-						<integer>198656</integer>
-						<key>ReleaseAll</key>
-						<false/>
-						<key>TargetApplication</key>
-						<dict/>
-						<key>TargetingType</key>
-						<string>Front</string>
+						<key>Text</key>
+						<string></string>
 					</dict>
 				</array>
 				<key>CreationDate</key>
 				<real>717193963.12044096</real>
 				<key>ModificationDate</key>
-				<real>785290704.204741</real>
+				<real>787819934.11245298</real>
 				<key>Name</key>
 				<string>[ 2, 2 ]</string>
 				<key>Triggers</key>

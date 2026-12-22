@@ -11,28 +11,11 @@
 		<array>
 			<dict>
 				<key>Actions</key>
-				<array>
-					<dict>
-						<key>ActionUID</key>
-						<integer>80683</integer>
-						<key>KeyCode</key>
-						<integer>25</integer>
-						<key>MacroActionType</key>
-						<string>SimulateKeystroke</string>
-						<key>Modifiers</key>
-						<integer>256</integer>
-						<key>ReleaseAll</key>
-						<false/>
-						<key>TargetApplication</key>
-						<dict/>
-						<key>TargetingType</key>
-						<string>Front</string>
-					</dict>
-				</array>
+				<array/>
 				<key>CreationDate</key>
 				<real>720735032.73552299</real>
 				<key>ModificationDate</key>
-				<real>784056943.27624905</real>
+				<real>785296519.44494796</real>
 				<key>Name</key>
 				<string>reverse cmd1</string>
 				<key>Triggers</key>

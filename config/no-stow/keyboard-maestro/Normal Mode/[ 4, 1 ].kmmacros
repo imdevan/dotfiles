@@ -65,8 +65,10 @@
 				</array>
 				<key>CreationDate</key>
 				<real>720735032.73552299</real>
+				<key>IsActive</key>
+				<false/>
 				<key>ModificationDate</key>
-				<real>785290675.34191406</real>
+				<real>785293136.64310801</real>
 				<key>Name</key>
 				<string>[ 4, 1 ]</string>
 				<key>Triggers</key>

@@ -14,7 +14,7 @@
 				<array>
 					<dict>
 						<key>ActionUID</key>
-						<integer>64189</integer>
+						<integer>87753</integer>
 						<key>AllWindows</key>
 						<true/>
 						<key>AlreadyActivatedActionType</key>
@@ -28,6 +28,8 @@
 							<key>NewFile</key>
 							<string>/Applications/Google Chrome.app</string>
 						</dict>
+						<key>IsDisclosed</key>
+						<false/>
 						<key>MacroActionType</key>
 						<string>ActivateApplication</string>
 						<key>ReopenWindows</key>
@@ -39,7 +41,7 @@
 				<key>CreationDate</key>
 				<real>771646999.20454299</real>
 				<key>ModificationDate</key>
-				<real>773982124.96087003</real>
+				<real>785234452.40708995</real>
 				<key>Name</key>
 				<string>Chrome</string>
 				<key>Triggers</key>
@@ -48,17 +50,7 @@
 						<key>FireType</key>
 						<string>Pressed</string>
 						<key>KeyCode</key>
-						<integer>8</integer>
-						<key>MacroTriggerType</key>
-						<string>HotKey</string>
-						<key>Modifiers</key>
-						<integer>4352</integer>
-					</dict>
-					<dict>
-						<key>FireType</key>
-						<string>Pressed</string>
-						<key>KeyCode</key>
-						<integer>101</integer>
+						<integer>120</integer>
 						<key>MacroTriggerType</key>
 						<string>HotKey</string>
 						<key>Modifiers</key>
@@ -66,7 +58,7 @@
 					</dict>
 				</array>
 				<key>UID</key>
-				<string>09B7E6C7-0698-4732-8F7D-A41655600D73</string>
+				<string>A2A04641-C8B9-46FF-B3E3-CBCD39189A48</string>
 			</dict>
 		</array>
 		<key>Name</key>

@@ -50,6 +50,18 @@
 					</dict>
 					<dict>
 						<key>ActionUID</key>
+						<integer>85092</integer>
+						<key>DisplayToggle</key>
+						<true/>
+						<key>MacroActionType</key>
+						<string>MacroGroupToggle</string>
+						<key>MacroGroupUID</key>
+						<string>0A1CD892-0B6A-49CE-B72B-8CF432582CC5</string>
+						<key>ToggleMode</key>
+						<string>Deactivate</string>
+					</dict>
+					<dict>
+						<key>ActionUID</key>
 						<integer>66827</integer>
 						<key>DisplayToggle</key>
 						<true/>
@@ -64,7 +76,7 @@
 				<key>CreationDate</key>
 				<real>773818084.53765297</real>
 				<key>ModificationDate</key>
-				<real>775817179.67943096</real>
+				<real>788742041.35003197</real>
 				<key>Name</key>
 				<string>Normal Mode Toggle</string>
 				<key>Triggers</key>

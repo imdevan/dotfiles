@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Activate</key>
+		<string>Normal</string>
+		<key>CreationDate</key>
+		<real>773025677.24002302</real>
+		<key>Macros</key>
+		<array>
+			<dict>
+				<key>Actions</key>
+				<array>
+					<dict>
+						<key>ActionUID</key>
+						<integer>69862</integer>
+						<key>Alpha</key>
+						<integer>70</integer>
+						<key>Blue</key>
+						<integer>128</integer>
+						<key>Green</key>
+						<integer>128</integer>
+						<key>MacroActionType</key>
+						<string>WindowSwitcher</string>
+						<key>MouseRollover</key>
+						<true/>
+						<key>Red</key>
+						<integer>0</integer>
+						<key>SortAlphabetically</key>
+						<false/>
+						<key>SwitcherUnderMouse</key>
+						<false/>
+					</dict>
+				</array>
+				<key>CreationDate</key>
+				<real>773025677.23470402</real>
+				<key>IsActive</key>
+				<false/>
+				<key>ModificationDate</key>
+				<real>775673924.15116298</real>
+				<key>Triggers</key>
+				<array>
+					<dict>
+						<key>FireType</key>
+						<string>Pressed</string>
+						<key>KeyCode</key>
+						<integer>48</integer>
+						<key>MacroTriggerType</key>
+						<string>HotKey</string>
+						<key>Modifiers</key>
+						<integer>4096</integer>
+					</dict>
+				</array>
+				<key>UID</key>
+				<string>C49C8061-5494-4EE2-9580-08FAA41AFC7E</string>
+			</dict>
+		</array>
+		<key>Name</key>
+		<string>Switcher Group</string>
+		<key>ToggleMacroUID</key>
+		<string>FABD5C65-67CE-4D7E-978D-FD3F44CB1C1F</string>
+		<key>UID</key>
+		<string>F880C574-20B4-4DB2-B48E-B3F7474D524E</string>
+	</dict>
+</array>
+</plist>
