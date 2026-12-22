@@ -46,6 +46,18 @@ brew "ripgrep"
 brew "tmux"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Terminal file manager
+brew "yazi"
+# SVG previews in yazi
+brew "resvg"
+# Video thumbnails in yazi
+brew "ffmpeg"
+# Archive previews in yazi
+brew "sevenzip"
+# PDF previews in yazi
+brew "poppler"
+# HEIC, JPEG XL and font previews in yazi
+brew "imagemagick"
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar"
 # AeroSpace is an i3-like tiling window manager for macOS
