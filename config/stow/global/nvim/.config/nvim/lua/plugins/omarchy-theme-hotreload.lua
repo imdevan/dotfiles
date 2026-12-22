@@ -7,6 +7,19 @@ return {
 		config = function()
 			local transparency_file = vim.fn.stdpath("config") .. "/plugin/after/transparency.lua"
 
+			-- lazy.nvim only watches files in lua/plugins, so watch omarchy's theme
+			-- ourselves and trigger the same reload when it changes.
+			local omarchy_theme = vim.fn.expand("~/.local/state/omarchy/current/theme/neovim.lua")
+			if vim.uv.fs_stat(omarchy_theme) then
+				local poll = assert(vim.uv.new_fs_poll())
+				poll:start(omarchy_theme, 2000, function(err)
+					-- err: file is briefly missing while omarchy swaps themes
+					if not err then
+						require("lazy.manage.reloader").reload({ { file = omarchy_theme, what = "changed" } })
+					end
+				end)
+			end
+
 			vim.api.nvim_create_autocmd("User", {
 				pattern = "LazyReload",
 				callback = function()
@@ -47,6 +60,10 @@ return {
 									package.loaded[modname] = nil
 									package.preload[modname] = nil
 								end)
+								-- Unloading drops the theme's options, so run its setup again
+								if plugin._.loaded then
+									require("lazy.core.loader").config(plugin)
+								end
 							end
 						end
 
