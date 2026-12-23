@@ -3,20 +3,20 @@
 # Function wrapper to auto-source bookmarks after running bookmark commands
 # This ensures new/updated bookmarks are immediately available in your shell
 bookmark() {
-  if [ $# -eq 0 ]; then
-    local cmd=$(CLICOLOR_FORCE=1 command bookmark -i)
-    if [[ -n "$cmd" ]]; then
-      eval "$cmd"
-    fi
-  else
-    command bookmark "$@"
-  fi
-  source $HOME/.bookmarks/bookmarks.sh
+	if [ $# -eq 0 ]; then
+		local cmd=$(CLICOLOR_FORCE=1 command bookmark -i)
+		if [[ -n "$cmd" ]]; then
+			eval "$cmd"
+		fi
+	else
+		command bookmark "$@"
+	fi
+	source /home/devy/.bookmarks/bookmarks.sh
 }
 # Interactive bookmark navigation function
 # Delegates to consolidated bookmark function
 bm() {
-  bookmark "$@"
+	bookmark "$@"
 }
 
 # BM: po|$HOME/Work/portfolio|2026-02-24T14:55:46-08:00|2026-02-24T14:55:46-08:00|po|||.
@@ -438,4 +438,7 @@ alias gclid='cd "/home/devy/Projects/clis/go-cli-docs" && tmux rename-window "gc
 
 # BM: gor|/home/devy/Projects/clis/go-repl|2026-12-19T23:48:35-08:00|2026-12-19T23:48:35-08:00|gor|||
 alias gor='cd "/home/devy/Projects/clis/go-repl" && tmux rename-window "gor"'
+
+# BM: gcr|/home/devy/Projects/clis/go-cli-recorder|2026-12-22T12:45:29-08:00|2026-12-22T12:45:29-08:00|gcr|||
+alias gcr='cd "/home/devy/Projects/clis/go-cli-recorder" && tmux rename-window "gcr"'
 
