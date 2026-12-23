@@ -47,7 +47,7 @@ rebind("F1", "Terminal (workspace 1)", [[
   hyprctl dispatch 'hl.dsp.window.move({ workspace = "1", window = "class:^(kitty)$" })'
 ]])
 rebind("F2", "Qutebrowser", "omarchy-launch-or-focus qutebrowser")
-rebind("F3", "Chromium", "omarchy-launch-or-focus chromium")
+rebind("F3", "Google Chrome", [[omarchy-launch-or-focus "^google-chrome$" "uwsm-app -- google-chrome-stable"]])
 rebind("F4", "Obsidian", "omarchy-launch-or-focus obsidian")
 rebind("F8", "Aether", "omarchy-launch-or-focus aether")
 rebind("F9", "File manager", { launch = "nautilus --new-window", focus = "org.gnome.Nautilus" })
@@ -145,6 +145,13 @@ for workspace = 1, 5 do
     "Move window silently to workspace " .. workspace,
     hl.dsp.window.move({ workspace = tostring(workspace), follow = false })
   )
+end
+
+
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
 end
 
 -- BEGIN Sandman lid action override

@@ -87,3 +87,8 @@ hl.config({
 -- Old config: layerrule = blur off, match:namespace waybar
 -- The Omarchy 4 bar is the "omarchy-bar" layer, not waybar.
 hl.layer_rule({ match = { namespace = "omarchy-bar" }, blur = false })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
