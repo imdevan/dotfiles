@@ -407,8 +407,6 @@ function create_repo () {
   echo "Repository created successfully: ${repo_name}"
 }
 
-alias gcr="create_repo"
-
 function enable_pages () {
   local repo_name="$1"
   
