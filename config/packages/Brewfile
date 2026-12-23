@@ -72,3 +72,7 @@ vscode "asvetliakov.vscode-neovim"
 vscode "chakrounanas.turbo-console-log"
 vscode "tinkertrain.theme-panda"
 
+# Generate images of code and terminal output
+brew "freeze"
+# Write terminal GIFs as code
+brew "vhs"
